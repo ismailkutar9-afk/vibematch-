@@ -4,77 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f6">
-
-<!-- ── PRIMARY SEO ── -->
-<title>VibeMatch — Shop by Vibe, Always the Best Price</title>
-<meta name="description" content="Find the perfect product for your aesthetic in seconds. Quiet Luxury, Cozy Gamer, Downtown Girl — AI matches your vibe to verified deals across top stores. Free, no account, zero data.">
-<meta name="keywords" content="vibe shopping, aesthetic shopping, quiet luxury products, cozy gamer setup, downtown girl style, smart shopping assistant, price comparison, verified deals, CCPA compliant shopping">
-<meta name="robots" content="index, follow">
-<meta name="author" content="VibeMatch">
-<link rel="canonical" href="https://vibematch.com/">
-
-<!-- ── OPEN GRAPH (Facebook / LinkedIn) ── -->
-<meta property="og:site_name" content="VibeMatch">
-<meta property="og:title" content="VibeMatch — Shop by Vibe, Always the Best Price">
-<meta property="og:description" content="Type an aesthetic — Quiet Luxury, Cozy Gamer, Downtown Girl — and get AI-matched to real, verified deals. Free, zero data, no account ever.">
+<meta name="description" content="VibeMatch - Smart shopping assistant. Shop by vibe, find the best price. No account. No data stored. CCPA compliant.">
+<meta name="keywords" content="shopping assistant, smart shopping, vibe shopping, price tracker, verified deals, CCPA, privacy">
+<meta property="og:title" content="VibeMatch - Shop by Vibe, Always the Best Price">
+<meta property="og:description" content="Find the best product for your vibe in seconds. Verified deals, price tracking, zero data collected.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://vibematch.com/">
-<meta property="og:image" content="https://vibematch.com/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VibeMatch — Shop by Vibe">
-<meta property="og:locale" content="en_US">
-
-<!-- ── TWITTER / X CARD ── -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@vibematch">
-<meta name="twitter:title" content="VibeMatch — Shop by Vibe, Always the Best Price">
-<meta name="twitter:description" content="AI matches your aesthetic to verified deals. Quiet Luxury, Cozy Gamer, Downtown Girl &amp; more. Free, no account.">
-<meta name="twitter:image" content="https://vibematch.com/og-image.png">
-
-<!-- ── AFFILIATE VERIFICATION ── -->
 <meta name="verify-admitad" content="ad06224843">
 <meta name="verify-admitad" content="8cea1032eb">
-
-<!-- ── PWA / MOBILE ── -->
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="VibeMatch">
-<link rel="manifest" href="/manifest.json">
-
-<!-- ── FAVICON (SVG + fallbacks) ── -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff6b35'/%3E%3Ctext y='78' x='50' font-size='64' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff6b35'/%3E%3Ctext y='78' x='50' font-size='64' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
-
-<!-- ── STRUCTURED DATA (JSON-LD) ── -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "VibeMatch",
-  "url": "https://vibematch.com",
-  "description": "AI-powered shopping assistant that matches your aesthetic vibe to verified deals across top US stores.",
-  "applicationCategory": "ShoppingApplication",
-  "operatingSystem": "Web",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "featureList": ["AI product matching", "Price comparison", "Verified discounts", "Wishlist", "Zero data collection"],
-  "author": {
-    "@type": "Organization",
-    "name": "VibeMatch",
-    "url": "https://vibematch.com"
-  }
-}
-</script>
-
-<!-- ── PERFORMANCE ── -->
+<title>VibeMatch - Shop by Vibe, Always the Best Price</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='82' font-size='80'%3E&#10022;%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="dns-prefetch" href="https://api.anthropic.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -1298,7 +1238,7 @@ function vmNavigate(page, opts) {
 
   // Render the page
   if      (page === 'home')          vmRenderHome();
-  else if (page === 'assistant')     { if (!window.VIBEMATCH_API_KEY) setTimeout(vmShowKeyModal,400); if (opts.cat) vmStartFlow(opts.cat); else vmRenderAssistantIdle(); }
+  else if (page === 'assistant')     { if (opts.cat) vmStartFlow(opts.cat); else vmRenderAssistantIdle(); }
   else if (page === 'wishlist')      vmRenderWishlist();
   else if (page === 'campaigns')     vmRenderCampaigns();
   else if (page === 'notifications') vmRenderNotifications();
@@ -1441,31 +1381,12 @@ function vmCopyCoupon(code, url) {
     var btn = e.target.closest('[data-nav]');
     if (btn) {
       var target = btn.getAttribute('data-nav');
-      if (target) {
-        vmNavigate(target);
-        // Update URL hash for bookmarking/sharing
-        if (target !== 'home') {
-          history.pushState(null, '', '#' + target);
-        } else {
-          history.pushState(null, '', window.location.pathname);
-        }
-      }
+      if (target) vmNavigate(target);
     }
   });
 
-  // ── Hash / URL routing — support direct links & back button ──────────────
-  function vmRouteFromHash() {
-    var hash = window.location.hash.replace('#','').trim();
-    var params = new URLSearchParams(window.location.search);
-    var page = hash || params.get('page') || 'home';
-    var validPages = ['home','assistant','campaigns','wishlist','notifications'];
-    if (!validPages.includes(page)) page = 'home';
-    vmNavigate(page);
-  }
-  window.addEventListener('popstate', vmRouteFromHash);
-
-  // Start on correct page
-  vmRouteFromHash();
+  // Start on home
+  vmNavigate('home');
 
   // Simulate incoming notification after 9s (demo dopamine hit)
   setTimeout(function(){
@@ -1665,13 +1586,10 @@ async function vmRenderResults() {
   // ── Call Claude API ──────────────────────────────────────────────────────
   var matches = null;
   try {
-    var res = await fetch('https://api.anthropic.com/v1/messages', {
+    var res = await fetch('/api/chat', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': window.VIBEMATCH_API_KEY || '',
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         model: 'claude-sonnet-4-20250514',
@@ -1779,7 +1697,8 @@ async function vmRenderResults() {
 })();
 
 // ── API Key Management ────────────────────────────────────────────────────────
-window.VIBEMATCH_API_KEY = localStorage.getItem('vm2_apikey') || '';
+// API key sunucu tarafında saklanıyor — proxy kullanılıyor
+window.VIBEMATCH_API_KEY = 'proxy';
 
 function vmShowKeyModal() {
   if (document.getElementById('vm-key-modal')) return;
