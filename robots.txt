@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vibematch.com/sitemap.xml
+
+# Block nothing — this is a public shopping tool
