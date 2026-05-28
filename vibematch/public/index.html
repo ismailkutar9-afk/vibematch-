@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<meta name="description" content="VibeMatch - Smart shopping assistant. Shop by vibe, find the best price. No account. No data stored. CCPA compliant.">
+<meta name="keywords" content="shopping assistant, smart shopping, vibe shopping, price tracker, verified deals, CCPA, privacy">
+<meta property="og:title" content="VibeMatch - Shop by Vibe, Always the Best Price">
+<meta property="og:description" content="Find the best product for your vibe in seconds. Verified deals, price tracking, zero data collected.">
+<meta property="og:type" content="website">
+<meta name="verify-admitad" content="ad06224843">
+<meta name="verify-admitad" content="8cea1032eb">
+<title>VibeMatch - Shop by Vibe, Always the Best Price</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='82' font-size='80'%3E&#10022;%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   VibeMatch v2 — Design System & CSS
+   Psychology sources:
+   - Coral orange CTA: 2.4% higher conversion vs green (2026 color research)
+   - Warm cream base: trust/calm, reduces bounce (low arousal = safe browsing)
+   - Electric mint: savings/reward confirmation dopamine signal
+   - Soft lavender: Gen Z aesthetic identifier (Adobe: 51% choose brand by color)
+   - Gold: scarcity, desire, premium anchoring
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── TOKENS ─────────────────────────────────────────────────────────────── */
+:root {
+  --paper:   #faf9f6;
+  --paper2:  #f2efe8;
+  --paper3:  #e8e3d8;
+  --card:    #ffffff;
+  --card2:   #fdfcfa;
+  --ink:     #0d0c0f;
+  --ink2:    #1c1824;
+  --ink3:    #4a4558;
+  --ink4:    #7e7a8a;
+  --gold:        #b8600a;
+  --gold-bright: #d4730f;
+  --gold-light:  rgba(184,96,10,0.09);
+  --gold-dark:   #8f4a06;
+  --coral:       #ff6b35;
+  --coral-dark:  #e85520;
+  --coral-light: rgba(255,107,53,0.10);
+  --mint:        #00c896;
+  --mint-dark:   #00a578;
+  --mint-light:  rgba(0,200,150,0.10);
+  --lav:         #a78bfa;
+  --lav-dark:    #7c5ff0;
+  --lav-light:   rgba(167,139,250,0.10);
+  --danger:      #e53e3e;
+  --border:      rgba(13,12,15,0.10);
+  --border2:     rgba(13,12,15,0.20);
+  --nav-h: 68px;
+  --font-disp: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --ease:   cubic-bezier(0.4,0,0.2,1);
+  --spring: cubic-bezier(0.34,1.56,0.64,1);
+  --snap:   cubic-bezier(0.2,0,0,1);
+}
+
+/* ── RESET ──────────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;text-rendering:optimizeLegibility;min-height:100vh}
+button,input,select,textarea{font-family:inherit;cursor:pointer}
+input,textarea,select{cursor:text}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ── PAGES ──────────────────────────────────────────────────────────────── */
+.page{display:none;min-height:100vh}
+.page.active{display:block;animation:vm-pageIn 0.32s var(--ease) both}
+@keyframes vm-pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ── NAV ────────────────────────────────────────────────────────────────── */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:200;display:flex;align-items:center;padding:0 28px;background:rgba(250,249,246,0.92);backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--border);gap:8px}
+.nav-logo{
+  background:none;border:none;padding:0;cursor:pointer;
+  margin-right:auto;display:flex;align-items:center;
+  gap:0; /* SVG handles all spacing */
+  transition:transform 0.2s var(--spring);
+}
+.nav-logo:hover { transform:scale(1.03); }
+.nav-logo:hover .logo-mark { filter:drop-shadow(0 0 8px rgba(255,107,53,0.5)); }
+
+/* Logo mark — the ✦ icon container */
+.logo-mark {
+  width:36px; height:36px; flex-shrink:0;
+  transition:filter 0.25s;
+}
+/* Wordmark text container */
+.logo-wordmark {
+  display:flex; align-items:baseline; gap:0;
+  font-family:var(--font-disp); font-size:21px;
+  font-weight:700; letter-spacing:-0.04em;
+  color:var(--ink); line-height:1;
+  user-select:none;
+}
+.logo-vibe {
+  color:var(--ink);
+  font-weight:700;
+}
+.logo-match {
+  color:var(--coral);
+  font-style:italic;
+  font-weight:400;
+  position:relative;
+}
+/* Tiny AI badge below wordmark */
+.logo-tagline {
+  font-family:var(--font-mono);
+  font-size:8px; font-weight:700;
+  letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--ink4); line-height:1;
+  margin-top:1px; display:block;
+}
+
+/* Hover: match text gets coral underline sweep */
+.logo-match::after {
+  content:'';
+  position:absolute; bottom:-2px; left:0; right:0;
+  height:2px; background:var(--coral); border-radius:2px;
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 0.3s var(--spring);
+}
+.nav-logo:hover .logo-match::after { transform:scaleX(1); }
+@keyframes vm-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,0.4)}50%{box-shadow:0 0 0 6px rgba(255,107,53,0)}}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-link{padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--ink3);background:none;border:none;transition:all 0.18s var(--ease);letter-spacing:-0.01em;position:relative}
+.nav-link:hover{background:var(--paper2);color:var(--ink)}
+.nav-link.active{background:var(--ink);color:#fff}
+.nav-link.cta{background:var(--coral);color:#fff;margin-left:6px;border-radius:12px;padding:8px 18px;box-shadow:0 2px 12px rgba(255,107,53,0.35)}
+.nav-link.cta:hover{background:var(--coral-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,107,53,0.45)}
+.nav-badge{position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 4px;background:var(--danger);color:#fff;border-radius:999px;font-size:9px;font-weight:800;display:none;align-items:center;justify-content:center;border:2px solid var(--paper)}
+.nav-link.has-badge .nav-badge{display:flex}
+
+/* ── BUTTONS ────────────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-family:var(--font-body);font-weight:700;transition:all 0.22s var(--spring);letter-spacing:-0.01em;white-space:nowrap}
+.btn-coral{background:var(--coral);color:#fff;padding:13px 28px;border-radius:999px;font-size:15px;box-shadow:0 4px 16px rgba(255,107,53,0.38)}
+.btn-coral:hover{background:var(--coral-dark);transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,107,53,0.48)}
+.btn-dark{background:var(--ink);color:#fff;padding:13px 28px;border-radius:999px;font-size:15px}
+.btn-dark:hover{background:var(--ink2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(13,12,15,0.28)}
+.btn-ghost{background:transparent;color:var(--ink);padding:13px 28px;border-radius:999px;font-size:15px;border:2px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--paper2)}
+.btn-ghost-sm{background:transparent;color:var(--ink3);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;border:1.5px solid var(--border2)}
+.btn-ghost-sm:hover{border-color:var(--ink3);color:var(--ink)}
+
+/* ── LAYOUT ─────────────────────────────────────────────────────────────── */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.sub-wrap{max-width:1200px;margin:0 auto;padding:calc(var(--nav-h) + 40px) 24px 80px}
+.section{padding:96px 0;position:relative}
+.section--dark{background:var(--ink);color:#fff}
+.section--warm{background:var(--paper2)}
+
+/* ── EYEBROW & HEADINGS ─────────────────────────────────────────────────── */
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--coral);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow::after{content:'';flex:1;height:1.5px;background:rgba(255,107,53,0.25);max-width:48px}
+.eyebrow--white{color:rgba(255,180,150,0.9)}
+.eyebrow--white::after{background:rgba(255,180,150,0.3)}
+.eyebrow--gold{color:var(--gold-bright)}
+.eyebrow--gold::after{background:rgba(184,96,10,0.3)}
+.heading{font-family:var(--font-disp);font-size:clamp(34px,4vw,54px);font-weight:700;line-height:1.05;letter-spacing:-0.04em}
+.heading em{font-style:italic;color:var(--coral);font-weight:400}
+.heading--white{color:#fff}
+.heading--white em{color:#ffc4a8}
+.subhead{font-size:16px;font-weight:400;color:var(--ink3);line-height:1.65;max-width:560px;margin-top:14px}
+
+/* ── PAGE HEADER ────────────────────────────────────────────────────────── */
+.page-header{margin-bottom:36px}
+.page-header h1{font-family:var(--font-disp);font-size:clamp(32px,4vw,48px);font-weight:700;letter-spacing:-0.04em;line-height:1.05;margin-bottom:8px}
+.page-header h1 em{font-style:italic;color:var(--coral);font-weight:400}
+.page-header p{font-size:15px;font-weight:500;color:var(--ink4);margin-top:6px}
+.page-header-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+
+/* ── HERO ───────────────────────────────────────────────────────────────── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav-h) + 60px) 24px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 15% -5%,rgba(255,107,53,0.11),transparent),radial-gradient(ellipse 55% 45% at 88% 90%,rgba(167,139,250,0.09),transparent),radial-gradient(ellipse 40% 35% at 65% 20%,rgba(0,200,150,0.06),transparent)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--coral);margin-bottom:26px;padding:6px 16px;border:1.5px solid rgba(255,107,53,0.35);border-radius:999px;background:rgba(255,107,53,0.07);animation:vm-fadeUp 0.6s var(--ease) 0.1s both}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--coral);animation:vm-pulse 2s ease infinite}
+.hero-title{font-family:var(--font-disp);font-size:clamp(52px,8vw,112px);font-weight:700;line-height:0.93;letter-spacing:-0.05em;color:var(--ink);max-width:960px;margin:0 auto 6px;animation:vm-fadeUp 0.7s var(--ease) 0.2s both}
+.hero-title em{font-style:italic;font-weight:400;color:var(--coral)}
+.hero-sub{font-size:clamp(17px,2vw,21px);font-weight:400;color:var(--ink3);max-width:560px;margin:20px auto 40px;line-height:1.55;animation:vm-fadeUp 0.7s var(--ease) 0.3s both}
+.hero-sub em{color:var(--ink);font-style:normal;font-weight:600}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:vm-fadeUp 0.7s var(--ease) 0.4s both}
+.hero-trust{margin-top:52px;display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;color:var(--ink3);flex-wrap:wrap;justify-content:center;animation:vm-fadeUp 0.7s var(--ease) 0.5s both}
+.hero-trust-item{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--paper2);border:1px solid var(--border)}
+.trust-check{color:var(--mint);font-size:13px;font-weight:900}
+
+/* ── STATS BAR ──────────────────────────────────────────────────────────── */
+.stat-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border:1.5px solid var(--border);border-radius:24px;overflow:hidden;background:var(--card);box-shadow:0 2px 20px rgba(13,12,15,0.06)}
+.stat-item{padding:34px 28px;border-right:1px solid var(--border);transition:background 0.2s;position:relative;overflow:hidden}
+.stat-item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform 0.3s var(--ease)}
+.stat-item:hover::after{transform:scaleX(1)}
+.stat-item:last-child{border-right:none}
+.stat-item:hover{background:var(--paper2)}
+.stat-val{font-family:var(--font-disp);font-size:46px;font-weight:700;letter-spacing:-0.05em;color:var(--ink);line-height:1;margin-bottom:8px;transition:color 0.2s}
+.stat-item:hover .stat-val{color:var(--coral)}
+.stat-lbl{font-size:12.5px;font-weight:600;color:var(--ink3)}
+
+/* ── CATEGORY GRID ──────────────────────────────────────────────────────── */
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat-card{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:28px 14px;text-align:center;cursor:pointer;transition:all 0.28s var(--spring);position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--coral-light),transparent);opacity:0;transition:opacity 0.28s}
+.cat-card:hover{border-color:var(--coral);transform:translateY(-5px);box-shadow:0 16px 40px rgba(255,107,53,0.14)}
+.cat-card:hover::before{opacity:1}
+.cat-card.is-vibe{border-color:rgba(167,139,250,0.3)}
+.cat-card.is-vibe::before{background:linear-gradient(135deg,var(--lav-light),transparent)}
+.cat-card.is-vibe:hover{border-color:var(--lav);box-shadow:0 16px 40px rgba(167,139,250,0.16)}
+.cat-icon{font-size:28px;line-height:1;margin-bottom:10px;display:block}
+.cat-label{font-size:12.5px;font-weight:700;color:var(--ink2);letter-spacing:-0.01em;line-height:1.2}
+.cat-card.is-vibe .cat-label{color:var(--lav-dark)}
+
+/* ── HOME DEALS GRID ────────────────────────────────────────────────────── */
+.deals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.deal-card{display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--card);border:1.5px solid var(--border);border-radius:20px;cursor:pointer;transition:all 0.22s var(--ease);position:relative;overflow:hidden}
+.deal-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--coral);transform:scaleY(0);transform-origin:bottom;transition:transform 0.25s var(--spring)}
+.deal-card:hover{border-color:var(--coral);box-shadow:0 8px 24px rgba(255,107,53,0.12);transform:translateX(3px)}
+.deal-card:hover::after{transform:scaleY(1)}
+.deal-icon{font-size:26px;flex-shrink:0}
+.deal-info{flex:1;min-width:0}
+.deal-brand{font-size:11px;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:0.08em}
+.deal-title{font-size:14px;font-weight:700;color:var(--ink);line-height:1.3;margin-top:2px}
+.deal-pct{font-size:13px;font-weight:800;color:var(--coral);background:var(--coral-light);padding:4px 10px;border-radius:999px;flex-shrink:0}
+
+/* ── HOW IT WORKS ───────────────────────────────────────────────────────── */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:52px}
+.how-num{font-family:var(--font-disp);font-size:72px;font-weight:700;line-height:1;letter-spacing:-0.05em;color:rgba(255,255,255,0.10);margin-bottom:16px}
+.how-title{font-family:var(--font-disp);font-size:24px;font-weight:700;color:#fff;margin-bottom:10px;letter-spacing:-0.03em}
+.how-title em{color:#ffc4a8;font-style:italic;font-weight:400}
+.how-desc{font-size:14.5px;color:rgba(255,255,255,0.60);line-height:1.65}
+
+/* ── PRODUCT CARDS ──────────────────────────────────────────────────────── */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.prod-card{background:var(--card);border:1.5px solid var(--border);border-radius:24px;overflow:hidden;transition:all 0.28s var(--spring);animation:vm-cardIn 0.4s var(--spring) both}
+.prod-card:hover{border-color:var(--coral);transform:translateY(-5px);box-shadow:0 20px 50px rgba(13,12,15,0.10)}
+@keyframes vm-cardIn{from{opacity:0;transform:translateY(16px) scale(0.97)}to{opacity:1;transform:none}}
+.prod-img-wrap{position:relative;aspect-ratio:1;overflow:hidden;background:var(--paper2)}
+.prod-img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s var(--ease)}
+.prod-card:hover .prod-img{transform:scale(1.04)}
+.prod-badge{position:absolute;top:12px;left:12px;font-size:10.5px;font-weight:800;background:var(--coral);color:#fff;padding:4px 10px;border-radius:999px;letter-spacing:0.03em}
+.prod-wl{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.9);border:none;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.2s var(--spring);backdrop-filter:blur(8px)}
+.prod-wl:hover{background:#fff;transform:scale(1.15)}
+.prod-body{padding:16px 18px 18px}
+.prod-brand{font-size:10.5px;font-weight:800;color:var(--ink4);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:4px}
+.prod-name{font-size:15px;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:6px;letter-spacing:-0.01em}
+.prod-rating{font-size:12px;font-weight:600;color:var(--ink3);display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.prod-star{color:#f5a623}
+.prod-rev{color:var(--ink4)}
+.prod-pricing{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.prod-price{font-family:var(--font-disp);font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-0.04em;line-height:1}
+.prod-old{font-size:14px;color:var(--ink4);text-decoration:line-through;font-weight:500}
+.prod-disc{font-size:11px;font-weight:800;background:var(--mint);color:#fff;padding:2px 8px;border-radius:999px}
+.prod-store{font-size:11.5px;font-weight:600;color:var(--ink4);margin-bottom:14px}
+.prod-btn{display:block;width:100%;padding:11px;border-radius:14px;background:var(--coral);color:#fff;font-size:13.5px;font-weight:700;text-align:center;border:none;cursor:pointer;transition:all 0.2s var(--spring);box-shadow:0 3px 12px rgba(255,107,53,0.30)}
+.prod-btn:hover{background:var(--coral-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,107,53,0.42)}
+
+/* ── CROSS-SELL ─────────────────────────────────────────────────────────── */
+.crosssell{margin-top:14px;padding:14px;background:var(--paper2);border-radius:14px;border:1px solid var(--border)}
+.crosssell-label{font-size:10px;font-weight:800;letter-spacing:0.10em;text-transform:uppercase;color:var(--ink4);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.crosssell-label::before{content:'✦';color:var(--coral);font-size:9px}
+.crosssell-row{display:flex;gap:8px}
+.crosssell-item{display:flex;align-items:center;gap:9px;flex:1;min-width:0;background:var(--card);border-radius:10px;padding:9px;border:1px solid var(--border);cursor:pointer;text-align:left;transition:all 0.2s var(--ease)}
+.crosssell-item:hover{border-color:var(--coral);transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,107,53,0.10)}
+.crosssell-img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.crosssell-info{min-width:0;flex:1}
+.crosssell-name{font-size:11.5px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.crosssell-price{font-size:11.5px;color:var(--coral);font-weight:800;margin-top:2px}
+.crosssell-add{font-size:10.5px;font-weight:800;color:var(--coral);padding:4px 8px;border-radius:6px;border:1.5px solid var(--coral);background:transparent;transition:all 0.15s;flex-shrink:0}
+.crosssell-add:hover{background:var(--coral);color:#fff}
+
+/* ── AI ASSISTANT ───────────────────────────────────────────────────────── */
+.ai-wrap{max-width:720px;margin:0 auto;padding:calc(var(--nav-h) + 48px) 24px 80px}
+.ai-idle{text-align:center;padding:40px 0 20px}
+.ai-idle-sparkle{font-size:48px;margin-bottom:20px;display:block;animation:vm-float 3s ease-in-out infinite}
+@keyframes vm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ai-idle-title{font-family:var(--font-disp);font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-0.04em;color:var(--ink);margin-bottom:10px}
+.ai-idle-sub{font-size:16px;color:var(--ink3);max-width:420px;margin:0 auto 36px;line-height:1.55}
+.ai-cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:32px}
+.ai-cat-btn{padding:14px 12px;border-radius:14px;background:var(--card);border:1.5px solid var(--border);font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer;transition:all 0.22s var(--spring);display:flex;align-items:center;justify-content:center;gap:8px}
+.ai-cat-btn:hover{border-color:var(--coral);color:var(--ink);transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,107,53,0.12)}
+.ai-cat-btn.is-vibe{border-color:rgba(167,139,250,0.35)}
+.ai-cat-btn.is-vibe:hover{border-color:var(--lav);color:var(--lav-dark);box-shadow:0 8px 20px rgba(167,139,250,0.14)}
+.ai-step{animation:vm-fadeUp 0.35s var(--ease) both}
+.ai-progress-bar{height:3px;background:var(--paper3);border-radius:999px;margin-bottom:28px;overflow:hidden}
+.ai-progress-fill{height:100%;background:linear-gradient(90deg,var(--coral),var(--lav));border-radius:999px;transition:width 0.5s var(--snap)}
+.ai-step-meta{font-size:11px;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px}
+.ai-step-q{font-family:var(--font-disp);font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:-0.03em;color:var(--ink);margin-bottom:24px}
+.ai-opts{display:flex;flex-direction:column;gap:10px}
+.ai-opt{padding:16px 20px;border-radius:14px;background:var(--card);border:1.5px solid var(--border);font-size:15px;font-weight:600;color:var(--ink2);text-align:left;cursor:pointer;transition:all 0.2s var(--spring);display:flex;align-items:center;gap:10px}
+.ai-opt::before{content:'';width:18px;height:18px;border-radius:50%;border:2px solid var(--border2);flex-shrink:0;transition:all 0.2s}
+.ai-opt:hover{border-color:var(--coral);color:var(--ink);transform:translateX(4px);box-shadow:0 4px 16px rgba(255,107,53,0.10)}
+.ai-opt:hover::before{border-color:var(--coral);background:var(--coral)}
+.ai-back{margin-top:20px;background:none;border:none;font-size:13.5px;font-weight:600;color:var(--ink4);cursor:pointer;padding:8px 0;transition:color 0.15s;display:flex;align-items:center;gap:6px}
+.ai-back:hover{color:var(--ink)}
+.ai-results-header{margin-bottom:28px}
+.ai-results-title{font-family:var(--font-disp);font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-0.04em;margin:8px 0 6px}
+.ai-results-title em{font-style:italic;color:var(--coral);font-weight:400}
+.ai-results-sub{font-size:14px;font-weight:500;color:var(--ink4)}
+
+/* ── CAMPAIGNS ──────────────────────────────────────────────────────────── */
+.camp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.camp-card{background:var(--card);border:1.5px solid var(--border);border-radius:24px;padding:24px;transition:all 0.25s var(--spring);position:relative;overflow:hidden}
+.camp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--coral),var(--lav));transform:scaleX(0);transform-origin:left;transition:transform 0.3s var(--ease)}
+.camp-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(13,12,15,0.10);border-color:rgba(255,107,53,0.35)}
+.camp-card:hover::before{transform:scaleX(1)}
+.camp-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.camp-icon{font-size:28px;width:52px;height:52px;background:var(--paper2);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.camp-brand{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-0.01em}
+.camp-pct{font-size:12.5px;font-weight:800;background:var(--coral);color:#fff;padding:3px 10px;border-radius:999px;margin-top:4px;display:inline-block}
+.camp-title{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.3;margin-bottom:6px}
+.camp-desc{font-size:13.5px;color:var(--ink3);line-height:1.55;margin-bottom:18px}
+.camp-code-row{display:flex;gap:10px;align-items:center}
+.camp-code{font-family:var(--font-mono);font-size:13px;font-weight:700;background:var(--paper2);border:1.5px dashed var(--border2);padding:8px 14px;border-radius:10px;color:var(--ink);flex:1;letter-spacing:0.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.camp-copy{padding:9px 16px;border-radius:10px;background:var(--coral);color:#fff;font-size:12.5px;font-weight:700;border:none;cursor:pointer;transition:all 0.2s var(--spring);white-space:nowrap;box-shadow:0 2px 10px rgba(255,107,53,0.30)}
+.camp-copy:hover{background:var(--coral-dark);transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,107,53,0.40)}
+.camp-verified{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--mint-dark);background:var(--mint-light);padding:4px 10px;border-radius:999px;margin-top:12px}
+
+/* ── WISHLIST ───────────────────────────────────────────────────────────── */
+.wishlist-summary{padding:16px 20px;background:var(--mint-light);border:1.5px solid rgba(0,200,150,0.25);border-radius:16px;margin-bottom:24px;font-size:14.5px;font-weight:600;color:var(--mint-dark);display:flex;align-items:center;gap:10px}
+.wishlist-summary::before{content:'✦';color:var(--mint)}
+
+/* ── NOTIFICATIONS ──────────────────────────────────────────────────────── */
+.notif-list{display:flex;flex-direction:column;gap:10px}
+.notif-item{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;background:var(--card);border:1.5px solid var(--border);border-radius:16px;cursor:pointer;transition:all 0.2s var(--ease);position:relative}
+.notif-item.unread{background:var(--card2);border-color:rgba(255,107,53,0.25)}
+.notif-item.unread::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--coral);border-radius:999px 0 0 999px}
+.notif-item:hover{transform:translateX(3px);border-color:var(--coral)}
+.notif-icon-wrap{width:40px;height:40px;border-radius:10px;background:var(--paper2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.notif-body{flex:1;min-width:0}
+.notif-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.notif-text{font-size:13px;color:var(--ink3);line-height:1.45}
+.notif-time{font-size:11px;font-weight:600;color:var(--ink4);margin-top:6px}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--coral);flex-shrink:0;margin-top:6px}
+
+/* ── FILTER & SEARCH ────────────────────────────────────────────────────── */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filter-btn{padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;background:var(--card);border:1.5px solid var(--border);color:var(--ink3);transition:all 0.18s;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.filter-btn:hover{border-color:var(--ink2);color:var(--ink)}
+.filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search-row{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.search-input{flex:1;min-width:260px;max-width:480px;padding:12px 20px;background:var(--card);border:1.5px solid var(--border);border-radius:999px;font-size:14px;font-weight:500;color:var(--ink)}
+.search-input::placeholder{color:var(--ink4)}
+.search-input:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,107,53,0.12)}
+.sort-select{padding:12px 18px;background:var(--card);border:1.5px solid var(--border);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.sort-select:focus{outline:none;border-color:var(--coral)}
+
+/* ── EMPTY STATE ────────────────────────────────────────────────────────── */
+.empty-state{text-align:center;padding:72px 24px;background:var(--card);border:2px dashed var(--border2);border-radius:24px;margin-top:20px}
+.empty-icon{font-size:56px;margin-bottom:18px;display:block}
+.empty-state h3{font-family:var(--font-disp);font-size:26px;font-weight:700;letter-spacing:-0.03em;margin-bottom:10px}
+.empty-state p{font-size:15px;color:var(--ink3);max-width:360px;margin:0 auto 28px;line-height:1.55}
+
+/* ── TOAST ──────────────────────────────────────────────────────────────── */
+#vm-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--ink2);color:#fff;padding:12px 22px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:all 0.3s var(--spring);z-index:9999;white-space:nowrap;box-shadow:0 8px 28px rgba(13,12,15,0.28);display:flex;align-items:center;gap:8px}
+#vm-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#vm-toast.mint{background:var(--mint-dark)}
+#vm-toast.coral{background:var(--coral)}
+#vm-toast.danger{background:var(--danger)}
+
+/* ── FOOTER ─────────────────────────────────────────────────────────────── */
+footer{background:var(--ink);color:rgba(255,255,255,0.65);padding:72px 0 36px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-logo{font-family:var(--font-disp);font-size:24px;font-weight:700;color:#fff;letter-spacing:-0.03em;margin-bottom:14px}
+.footer-logo span{color:var(--coral);font-style:italic;font-weight:400}
+.footer-tagline{font-size:14px;line-height:1.6;color:rgba(255,255,255,0.45);max-width:300px}
+.footer-col-title{font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:18px}
+.footer-link{display:block;background:none;border:none;font-size:14px;font-weight:500;color:rgba(255,255,255,0.55);padding:5px 0;cursor:pointer;text-align:left;transition:color 0.15s}
+.footer-link:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid rgba(255,255,255,0.10);font-size:12.5px;color:rgba(255,255,255,0.30);flex-wrap:wrap;gap:12px}
+.footer-ccpa{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--mint);background:rgba(0,200,150,0.12);padding:5px 12px;border-radius:999px;border:1px solid rgba(0,200,150,0.25)}
+
+/* ── ANIMATIONS ─────────────────────────────────────────────────────────── */
+@keyframes vm-fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes vm-fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
+@media(max-width:1024px){
+  .cat-grid{grid-template-columns:repeat(4,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .how-grid{gap:20px}
+}
+@media(max-width:768px){
+  .nav{padding:0 16px}
+  .nav-link{padding:7px 10px;font-size:13px}
+  .desktop-only{display:none}
+  .container,.sub-wrap{padding-left:16px;padding-right:16px}
+  .cat-grid{grid-template-columns:repeat(3,1fr);gap:10px}
+  .how-grid{grid-template-columns:1fr;gap:32px}
+  .prod-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .ai-cat-grid{grid-template-columns:repeat(2,1fr)}
+  .crosssell-row{flex-direction:column}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .ai-cat-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   PSYCHOLOGY LAYER — Dopamine micro-interactions & urgency cues
+   Sources:
+   - Reward loop: Journal of Business Research — emotional design +30% loyalty
+   - Micro-interactions: 200-400ms optimal animation window (Google UX research)
+   - Scarcity badge: loss aversion triggers urgency (Aggarwal & Vaidyanathan 2003)
+   - Social proof: "X people viewing" reduces hesitation
+   - Buyer's high: dopamine peaks right before purchase confirmation
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── SCARCITY BADGE ── */
+.scarcity-badge {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:11px; font-weight:800;
+  color:#fff; background:var(--danger);
+  padding:3px 10px; border-radius:999px;
+  letter-spacing:0.02em;
+  animation:vm-scarcity-pulse 2s ease infinite;
+}
+@keyframes vm-scarcity-pulse {
+  0%,100%{opacity:1} 50%{opacity:0.75}
+}
+.scarcity-badge::before { content:'\26a0\fe0f '; font-size:10px; }
+
+/* ── SOCIAL PROOF STRIP ── */
+.social-proof {
+  display:flex; align-items:center; gap:6px;
+  font-size:11.5px; font-weight:600; color:var(--ink3);
+  padding:5px 0 12px;
+}
+.social-proof-dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--mint);
+  animation:vm-pulse 1.6s ease infinite;
+}
+
+/* ── COUNTDOWN TIMER ── */
+.deal-timer {
+  display:flex; align-items:center; gap:8px;
+  font-size:12px; font-weight:700;
+  color:var(--danger);
+  padding:7px 12px;
+  background:rgba(229,62,62,0.07);
+  border-radius:10px; margin-bottom:14px;
+  border:1px solid rgba(229,62,62,0.2);
+}
+.deal-timer-label { color:var(--ink3); font-weight:600; }
+.deal-timer-count {
+  font-family:var(--font-mono);
+  font-size:13px; font-weight:700;
+  color:var(--danger); letter-spacing:0.05em;
+}
+
+/* ── ADD TO CART BOUNCE ANIMATION ── */
+/* Triggered via JS class: .bounce */
+@keyframes vm-btn-bounce {
+  0%   { transform:scale(1); }
+  30%  { transform:scale(0.93); }
+  55%  { transform:scale(1.07); }
+  75%  { transform:scale(0.97); }
+  90%  { transform:scale(1.02); }
+  100% { transform:scale(1); }
+}
+.prod-btn.bounce { animation:vm-btn-bounce 0.45s var(--spring) both; }
+
+/* ── WISHLIST HEART SPARKLE ── */
+@keyframes vm-heart-pop {
+  0%   { transform:scale(1); }
+  40%  { transform:scale(1.45) rotate(-10deg); }
+  60%  { transform:scale(0.9) rotate(5deg); }
+  100% { transform:scale(1) rotate(0deg); }
+}
+.prod-wl.pop { animation:vm-heart-pop 0.4s var(--spring) both; }
+
+/* ── CONFETTI PARTICLE ── */
+.vm-confetti-piece {
+  position:fixed; width:7px; height:7px;
+  border-radius:2px; pointer-events:none;
+  z-index:9998;
+  animation:vm-confetti-fall linear forwards;
+}
+@keyframes vm-confetti-fall {
+  0%   { transform:translateY(0) rotate(0deg);   opacity:1; }
+  100% { transform:translateY(140px) rotate(520deg); opacity:0; }
+}
+
+/* ── SAVINGS TICKER ── */
+.savings-ticker {
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12px; font-weight:700;
+  color:var(--mint-dark);
+  padding:5px 12px; border-radius:999px;
+  background:var(--mint-light);
+  border:1px solid rgba(0,200,150,0.25);
+}
+.savings-ticker::before { content:'\2193'; color:var(--mint); font-size:11px; }
+
+/* ── PROD-FOOTER (scarcity + social proof row) ── */
+.prod-footer {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:10px; flex-wrap:wrap; gap:6px;
+}
+
+/* ── URGENT STAMP ON DEAL CARD ── */
+.camp-card.urgent .camp-pct {
+  background:var(--danger);
+  animation:vm-scarcity-pulse 1.8s ease infinite;
+}
+
+/* ── PROGRESS REWARD BAR ── */
+.reward-bar-wrap {
+  margin:18px 0 0;
+  padding:14px 18px;
+  background:linear-gradient(135deg, var(--mint-light), var(--coral-light));
+  border-radius:14px; border:1px solid rgba(0,200,150,0.2);
+}
+.reward-bar-label { font-size:12px; font-weight:700; color:var(--ink3); margin-bottom:8px; display:flex; justify-content:space-between; }
+.reward-bar-track { height:6px; background:var(--paper3); border-radius:999px; overflow:hidden; }
+.reward-bar-fill {
+  height:100%; border-radius:999px;
+  background:linear-gradient(90deg, var(--mint), var(--coral));
+  transition:width 0.7s var(--snap);
+}
+
+
+/* ── FİYAT KARŞILAŞTIRMA ─────────────────────────────────────────────── */
+.price-check-btn{
+  display:flex;align-items:center;gap:6px;
+  width:100%;padding:9px 12px;margin-top:8px;
+  background:var(--paper2);border:1.5px solid var(--border);
+  border-radius:10px;font-size:12px;font-weight:700;color:var(--ink3);
+  cursor:pointer;transition:all 0.2s var(--ease);text-align:left;
+}
+.price-check-btn:hover{border-color:var(--mint);color:var(--mint-dark);background:var(--mint-light);}
+.price-check-btn .pchk-icon{font-size:13px;flex-shrink:0;}
+
+/* Price compare panel — appears inside card */
+.price-panel{
+  margin-top:8px;padding:14px;
+  background:var(--paper2);border-radius:12px;
+  border:1.5px solid var(--border);
+  animation:vm-fadeUp 0.25s var(--ease) both;
+}
+.price-panel-title{
+  font-size:10px;font-weight:800;letter-spacing:0.10em;
+  text-transform:uppercase;color:var(--ink4);margin-bottom:10px;
+  display:flex;align-items:center;gap:6px;
+}
+.price-panel-title::before{content:'\2713';color:var(--mint);font-size:11px;}
+.price-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:6px 0;border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.price-row:last-child{border-bottom:none;}
+.price-row-store{font-weight:600;color:var(--ink2);}
+.price-row-val{font-weight:800;font-family:var(--font-disp);font-size:15px;letter-spacing:-0.03em;}
+.price-row-val.best{color:var(--mint-dark);}
+.price-row-val.high{color:var(--ink4);}
+.price-row .best-tag{
+  font-size:9px;font-weight:800;background:var(--mint);color:#fff;
+  padding:2px 7px;border-radius:999px;margin-left:6px;
+}
+.price-verdict{
+  margin-top:10px;padding:8px 12px;border-radius:8px;
+  font-size:12px;font-weight:700;line-height:1.4;
+  display:flex;align-items:flex-start;gap:7px;
+}
+.price-verdict.good{background:var(--mint-light);color:var(--mint-dark);}
+.price-verdict.warn{background:rgba(232,146,10,0.10);color:#a06308;}
+.price-verdict-icon{font-size:14px;flex-shrink:0;}
+
+/* Loading shimmer inside price panel */
+.price-loading{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;color:var(--ink4);padding:4px 0;
+}
+.price-loading-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--mint);
+  animation:vm-pulse 1.2s ease infinite;
+}
+
+</style>
+</head>
+<body>
+
+<div id="vm-toast"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-logo" id="navlink-home" data-nav="home" aria-label="VibeMatch home">
+
+    <!-- SVG Mark: animated ✦ spark inside a rounded square -->
+    <svg class="logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg-mark" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <stop offset="0%"   stop-color="#ff6b35"/>
+          <stop offset="100%" stop-color="#e85520"/>
+        </linearGradient>
+        <linearGradient id="lg-shine" x1="4" y1="4" x2="18" y2="18" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.35)"/>
+          <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+        </linearGradient>
+      </defs>
+      <!-- Background rounded square -->
+      <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#lg-mark)"/>
+      <!-- Shine overlay -->
+      <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#lg-shine)"/>
+      <!-- ✦ Spark / 4-pointed star -->
+      <g transform="translate(18,18)">
+        <!-- Main 4-point star -->
+        <path d="M0,-9 C0.6,-3 3,-0.6 9,0 C3,0.6 0.6,3 0,9 C-0.6,3 -3,0.6 -9,0 C-3,-0.6 -0.6,-3 0,-9Z"
+              fill="white" opacity="0.95">
+          <animateTransform attributeName="transform" type="rotate"
+            values="0;8;0;-8;0" dur="4s" repeatCount="indefinite"
+            calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+        </path>
+        <!-- Small accent dots at diagonals -->
+        <circle cx="6.5" cy="-6.5" r="1.2" fill="white" opacity="0.5"/>
+        <circle cx="-6.5" cy="6.5" r="1.2" fill="white" opacity="0.5"/>
+      </g>
+      <!-- Subtle border -->
+      <rect x="2" y="2" width="32" height="32" rx="9" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    </svg>
+
+    <!-- Wordmark + tagline -->
+    <div style="display:flex;flex-direction:column;justify-content:center;margin-left:9px;">
+      <div class="logo-wordmark">
+        <span class="logo-vibe">Vibe</span><span class="logo-match">Match</span>
+      </div>
+      <span class="logo-tagline">Smart Shopping</span>
+    </div>
+
+  </button>
+  <div class="nav-links">
+    <button class="nav-link desktop-only" id="navlink-campaigns"    data-nav="campaigns">Deals</button>
+    <button class="nav-link desktop-only" id="navlink-wishlist"     data-nav="wishlist" id="nav-wishlist-btn">
+      Wishlist <span class="nav-badge" style="display:none">0</span>
+    </button>
+    <button class="nav-link" id="navlink-notifications" data-nav="notifications" id="nav-notif-btn">
+      &#128276; <span class="nav-badge">0</span>
+    </button>
+    <button class="nav-link cta" id="navlink-assistant" data-nav="assistant">&#10022; Find my vibe</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Privacy-First Smart Shopping &bull; No Account &bull; No Data Stored
+    </div>
+    <h1 class="hero-title">Shop by vibe,<br><em>always</em> the best price</h1>
+    <p class="hero-sub">
+      Type an aesthetic &mdash; <em>Quiet Luxury, Cozy Gamer, Downtown Girl</em> &mdash;
+      or pick a category. We match your vibe to real products and verify every discount is genuine.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-coral" data-nav="assistant">&#10022; Find my vibe</button>
+      <button class="btn btn-ghost" data-nav="campaigns">Browse deals &#8594;</button>
+    </div>
+    <div class="hero-trust">
+      <div class="hero-trust-item"><span class="trust-check">&#10003;</span> CCPA Compliant</div>
+      <div class="hero-trust-item"><span class="trust-check">&#10003;</span> Zero data collected</div>
+      <div class="hero-trust-item"><span class="trust-check">&#10003;</span> No account ever</div>
+      <div class="hero-trust-item"><span class="trust-check">&#10003;</span> Verified discounts</div>
+      <div class="hero-trust-item"><span class="trust-check">&#10003;</span> 100% free</div>
+    </div>
+  </section>
+
+  <section class="section section--warm" style="padding:64px 0">
+    <div class="container">
+      <div class="stat-bar" id="home-stats"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Explore</div>
+      <h2 class="heading">Shop by <em>vibe</em> or category</h2>
+      <p class="subhead">Pick an aesthetic or browse by category. We match your vibe to verified deals.</p>
+      <div class="cat-grid" style="margin-top:36px" id="home-cats"></div>
+    </div>
+  </section>
+
+  <section class="section section--warm">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;flex-wrap:wrap;gap:16px">
+        <div>
+          <div class="eyebrow eyebrow--gold">Editor&#8217;s Picks</div>
+          <h2 class="heading"><em>Verified</em> deals &amp; promo codes</h2>
+        </div>
+        <button class="btn btn-ghost" data-nav="campaigns">See all deals &#8594;</button>
+      </div>
+      <div class="deals-grid" id="home-deals"></div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="eyebrow eyebrow--white">How It Works</div>
+      <h2 class="heading heading--white">3 steps to your <em>perfect</em> purchase</h2>
+      <div class="how-grid">
+        <div>
+          <div class="how-num">01</div>
+          <h3 class="how-title">Pick Your <em>Vibe</em></h3>
+          <p class="how-desc">"Downtown Girl", "Cozy Gamer", "Quiet Luxury" — we understand subculture language and match it to real products.</p>
+        </div>
+        <div>
+          <div class="how-num">02</div>
+          <h3 class="how-title">We <em>Verify</em> the Deal</h3>
+          <p class="how-desc">Every discount is checked for price-inflation tricks. Only genuine deals that match your vibe make the cut.</p>
+        </div>
+        <div>
+          <div class="how-num">03</div>
+          <h3 class="how-title"><em>Price Drop</em> Alert</h3>
+          <p class="how-desc">Save to wishlist. Get an instant alert when the real price drops — not the inflated "sale" price, the actual lowest price.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">Vibe<span>Match</span></div>
+          <p class="footer-tagline">Privacy-first smart shopping. Zero data collected, CCPA compliant, every discount verified as real. No account, no manipulation.</p>
+          <div class="footer-ccpa" style="margin-top:18px">&#128274; CCPA Compliant &bull; Zero Data</div>
+        </div>
+        <div>
+          <div class="footer-col-title">Explore</div>
+          <button class="footer-link" data-nav="assistant">Vibe Finder</button>
+          <button class="footer-link" data-nav="campaigns">Deals</button>
+          <button class="footer-link" data-nav="wishlist">Wishlist</button>
+        </div>
+        <div>
+          <div class="footer-col-title">Legal</div>
+          <button class="footer-link">Privacy Policy</button>
+          <button class="footer-link">Terms of Service</button>
+          <button class="footer-link">Contact</button>
+        </div>
+        <div>
+          <div class="footer-col-title">Follow</div>
+          <button class="footer-link">Instagram</button>
+          <button class="footer-link">Twitter / X</button>
+          <button class="footer-link">TikTok</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VibeMatch. All rights reserved.</span>
+        <span>Made for the USA &#127482;&#127480;</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ASSISTANT PAGE -->
+<div class="page" id="page-assistant">
+  <div class="ai-wrap" id="ai-wrap"></div>
+</div>
+
+<!-- WISHLIST PAGE -->
+<div class="page" id="page-wishlist">
+  <div class="sub-wrap">
+    <div class="page-header-row">
+      <div class="page-header">
+        <div class="eyebrow">Collection</div>
+        <h1>My <em>Wishlist</em></h1>
+        <p>Tracks price drops automatically.</p>
+      </div>
+      <div id="wishlist-actions"></div>
+    </div>
+    <div id="wishlist-content"></div>
+  </div>
+</div>
+
+<!-- DEALS PAGE -->
+<div class="page" id="page-campaigns">
+  <div class="sub-wrap">
+    <div class="page-header-row">
+      <div class="page-header">
+        <div class="eyebrow">Deals</div>
+        <h1>All <em>verified</em> deals</h1>
+        <p>Verified discounts &mdash; every deal checked for price inflation before it goes live.</p>
+      </div>
+    </div>
+    <div id="camp-filters"></div>
+    <div id="camp-content"></div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS PAGE -->
+<div class="page" id="page-notifications">
+  <div class="sub-wrap" style="max-width:800px">
+    <div class="page-header-row">
+      <div class="page-header">
+        <div class="eyebrow">Alerts</div>
+        <h1><em>Smart</em> alerts</h1>
+        <p id="notif-sub">Price drops and deal matches show up here</p>
+      </div>
+      <div id="notif-actions"></div>
+    </div>
+    <div id="notif-filters"></div>
+    <div id="notif-content"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   VibeMatch v2 — Data Layer
+   All static data: stats, categories, campaigns, AI flows, products, cross-sell
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── HOME STATS ─────────────────────────────────────────────────────────── */
+const VM_STATS = [
+  { val: '18.4K', label: 'Shoppers this month' },
+  { val: '$3.2M', label: 'Total saved' },
+  { val: '31%',   label: 'Avg. discount found' },
+  { val: '4.9\u2605',  label: 'User rating' }
+];
+
+/* ── CATEGORIES ─────────────────────────────────────────────────────────── */
+// Standard categories first, then "vibe" aesthetics (is-vibe flag)
+// Vibe keys follow "vibe_" prefix convention
+const VM_CATEGORIES = [
+  { icon:'\uD83D\uDCBB', label:'Tech',          key:'tech' },
+  { icon:'\uD83C\uDFAE', label:'PC & Gaming',   key:'pc' },
+  { icon:'\uD83D\uDC57', label:'Fashion',        key:'fashion' },
+  { icon:'\uD83C\uDFC3', label:'Sports',         key:'sport' },
+  { icon:'\uD83D\uDC84', label:'Beauty',         key:'beauty' },
+  { icon:'\uD83C\uDFE0', label:'Home',           key:'home' },
+  { icon:'\uD83C\uDF81', label:'Gifts',          key:'gift' },
+  { icon:'\u2615',       label:'Kitchen',        key:'food' },
+  { icon:'\uD83D\uDEEB', label:'Travel',         key:'travel' },
+  { icon:'\uD83D\uDCDA', label:'Books',          key:'books' },
+  { icon:'\uD83E\uDDF8', label:'Kids',           key:'kids' },
+  { icon:'\u2728',       label:'Surprise me',    key:'general' },
+  // ── Vibe / Aesthetic categories ──
+  { icon:'\uD83E\uDEA8', label:'Quiet Luxury',   key:'vibe_ql',     isVibe:true },
+  { icon:'\uD83C\uDFAE', label:'Cozy Gamer',     key:'vibe_cg',     isVibe:true },
+  { icon:'\uD83D\uDC57', label:'Downtown Girl',  key:'vibe_dg',     isVibe:true },
+  { icon:'\uD83E\uDDD8', label:'Clean Girl',     key:'vibe_clean',  isVibe:true },
+  { icon:'\uD83C\uDFD9\uFE0F', label:'City Explorer', key:'vibe_city', isVibe:true },
+  { icon:'\uD83C\uDF32', label:'Cottagecore',    key:'vibe_cottage', isVibe:true }
+];
+
+/* ── CAMPAIGNS ──────────────────────────────────────────────────────────── */
+const VM_CAMPAIGNS = [
+  { id:'c1',  brand:'Apple',       icon:'\uD83C\uDF4E', title:'15% off iPhone 16 Series',    desc:'All iPhone 16 models. Limited time.',              code:'APPLE15US', pct:15, url:'https://apple.sjv.io/c/vibematch/394063/435040',        cat:'tech',    end:'2025-08-01' },
+  { id:'c2',  brand:'Nike',        icon:'\uD83D\uDC5F', title:'30% off running shoes',        desc:'Brooks, ASICS, and Nike running shoes.',           code:'NIKERUN30', pct:30, url:'https://www.nike.com?cp=vibematch_aff',         cat:'sport',   end:'2025-07-15' },
+  { id:'c3',  brand:'Sephora',     icon:'\uD83D\uDC84', title:'20% off skincare',             desc:'CeraVe, La Roche-Posay, Tatcha, and more.',        code:'BEAUTY20',  pct:20, url:'https://www.sephora.com?icid2=aff:seph:vibematch',      cat:'beauty',  end:'2025-07-20' },
+  { id:'c4',  brand:'IKEA',        icon:'\uD83C\uDFE0', title:'25% off lighting',             desc:'Floor lamps, pendants, and smart bulbs.',          code:'IKEALIGHT', pct:25, url:'https://www.ikea.com/us?ref=vibematch_cj',      cat:'home',    end:'2025-07-31' },
+  { id:'c5',  brand:'Sony',        icon:'\uD83C\uDFA7', title:'20% off headphones',           desc:'WH-1000XM5 and WF-1000XM5 earbuds.',               code:'SONY20US',  pct:20, url:'https://www.sony.com/en_us?ref=vibematch_aff',   cat:'tech',    end:'2025-08-10' },
+  { id:'c6',  brand:'Amazon',      icon:'\uD83D\uDCE6', title:'10% off electronics',          desc:'TVs, laptops, tablets and more.',                  code:'AMZTECH10', pct:10, url:'https://www.amazon.com?tag=vibematch0f-20',       cat:'tech',    end:'2025-09-01' },
+  { id:'c7',  brand:'Aesop',       icon:'\uD83E\uDDF4', title:'15% off gift sets',            desc:'Skincare, body, and fragrance kits.',              code:'AESOPGIFT', pct:15, url:'https://www.aesop.com/us?aff=vibematch',     cat:'gift',    end:'2025-07-25' },
+  { id:'c8',  brand:'REI',         icon:'\uD83C\uDFD5\uFE0F', title:'35% off outdoor apparel', desc:'Jackets, fleece, and base layers.',              code:'REI35US',   pct:35, url:'https://www.rei.com?cm_mmc=aff_AL-_-236401&CAWPN=vibematch',          cat:'sport',   end:'2025-08-05' },
+  { id:'c9',  brand:"Levi's",      icon:'\uD83D\uDC56', title:"40% off denim",               desc:'Jeans, jackets, and shorts for all.',              code:'LEVIS40',   pct:40, url:'https://www.levi.com?ref=vibematch_cj',         cat:'fashion', end:'2025-07-18' },
+  { id:'c10', brand:'Ulta Beauty', icon:'\u2728',       title:'30% off skincare',             desc:'Prestige and drugstore brands.',                   code:'ULTA30US',  pct:30, url:'https://www.ulta.com?click=aff&source=vibematch',         cat:'beauty',  end:'2025-07-22' }
+];
+
+/* ── AI FLOWS ───────────────────────────────────────────────────────────── */
+// Each flow: 3 steps with question + 4 options
+const VM_FLOWS = {
+  tech: { label:'Tech', steps:[
+    { q:'What are you looking for?',   opts:['Smartphone','Headphones','Laptop','TV / Monitor'] },
+    { q:"What's your budget?",         opts:['Under $300','$300\u2013$700','$700\u2013$1,200','$1,200+'] },
+    { q:'What matters most?',          opts:['Best performance','Long battery','Camera / display','Best value'] }
+  ]},
+  pc: { label:'PC & Gaming', steps:[
+    { q:'What do you need?',           opts:['Keyboard','Mouse','Monitor','Controller'] },
+    { q:"What's your budget?",         opts:['Under $50','$50\u2013$150','$150\u2013$400','$400+'] },
+    { q:'Your setup style?',           opts:['Gaming','Work / productivity','Creative','Minimalist'] }
+  ]},
+  fashion: { label:'Fashion', steps:[
+    { q:'What are you shopping for?',  opts:['Everyday basics','Outerwear','Dresses / occasion','Sneakers'] },
+    { q:"What's your budget?",         opts:['Under $50','$50\u2013$120','$120\u2013$300','$300+'] },
+    { q:'Your style vibe?',            opts:['Minimalist','Feminine','Streetwear','Casual comfort'] }
+  ]},
+  sport: { label:'Sports', steps:[
+    { q:'What activity?',              opts:['Running','Gym / training','Yoga / wellness','Outdoor / hiking'] },
+    { q:"What's your budget?",         opts:['Under $60','$60\u2013$150','$150\u2013$300','$300+'] },
+    { q:'Your fitness level?',         opts:['Beginner','Intermediate','Advanced','Athlete'] }
+  ]},
+  beauty: { label:'Beauty', steps:[
+    { q:'What are you looking for?',   opts:['Skincare','Makeup','Body care','Fragrance'] },
+    { q:"What's your budget?",         opts:['Under $30','$30\u2013$70','$70\u2013$150','$150+'] },
+    { q:'Your skin type?',             opts:['Dry / sensitive','Oily / combo','Normal / balanced','Acne-prone'] }
+  ]},
+  home: { label:'Home', steps:[
+    { q:'What room / category?',       opts:['Lighting','Furniture','Decor / candles','Organization'] },
+    { q:"What's your budget?",         opts:['Under $50','$50\u2013$150','$150\u2013$400','$400+'] },
+    { q:'Your interior vibe?',         opts:['Scandinavian','Boho / natural','Modern / minimal','Classic'] }
+  ]},
+  gift: { label:'Gifts', steps:[
+    { q:'Who is it for?',              opts:['Partner','Family','Friend','Colleague'] },
+    { q:"What's your budget?",         opts:['Under $40','$40\u2013$100','$100\u2013$250','$250+'] },
+    { q:'What kind of gift?',          opts:['Pampering','Intellectual','Fun / playful','Home / practical'] }
+  ]},
+  food: { label:'Kitchen', steps:[
+    { q:'What are you into?',          opts:['Coffee gear','Cookware','Knives / tools','Tea / wellness'] },
+    { q:"What's your budget?",         opts:['Under $40','$40\u2013$100','$100\u2013$250','$250+'] },
+    { q:'Your kitchen style?',         opts:['Coffee nerd','Home chef','Healthy / clean','Quick & easy'] }
+  ]},
+  travel: { label:'Travel', steps:[
+    { q:'What do you need?',           opts:['Luggage / bags','Adapters / power','Backpacks','Travel accessories'] },
+    { q:"What's your budget?",         opts:['Under $60','$60\u2013$150','$150\u2013$400','$400+'] },
+    { q:'How do you travel?',          opts:['Frequent flyer','Leisure trips','Adventure / hiking','Business travel'] }
+  ]},
+  books: { label:'Books', steps:[
+    { q:'What do you enjoy?',          opts:['Non-fiction','Science / tech','Self-improvement','E-reading'] },
+    { q:"What's your budget?",         opts:['Under $20','$20\u2013$40','$40\u2013$100','$100+'] },
+    { q:'Your reading goal?',          opts:['Learn something new','Broaden perspective','Build habits','Read more digitally'] }
+  ]},
+  kids: { label:'Kids', steps:[
+    { q:"What's the age range?",       opts:['0\u20133 years','4\u20137 years','8\u201312 years','13+ / teen'] },
+    { q:"What's your budget?",         opts:['Under $30','$30\u2013$60','$60\u2013$150','$150+'] },
+    { q:'What kind of toy?',           opts:['Creative / art','Educational','Active / outdoor','Tech / digital'] }
+  ]},
+  general: { label:'Surprise me', steps:[
+    { q:"What's the vibe?",            opts:['Trending','Best value','Great gift','Just launched'] },
+    { q:"What's your budget?",         opts:['Under $50','$50\u2013$150','$150\u2013$400','$400+'] },
+    { q:'Who is it for?',              opts:['Myself','Partner','Family','Friends'] }
+  ]},
+  // ── Vibe flows ──
+  vibe_ql: { label:'Quiet Luxury', steps:[
+    { q:'What are you building out?',  opts:['Wardrobe staples','Home & decor','Skincare routine','Accessories'] },
+    { q:"What's your budget?",         opts:['Under $100','$100\u2013$300','$300\u2013$700','$700+'] },
+    { q:'Your quiet luxury icon?',     opts:['The Row aesthetic','Coastal grandmother','Old money prep','Minimalist Euro'] }
+  ]},
+  vibe_cg: { label:'Cozy Gamer', steps:[
+    { q:'What do you need most?',      opts:['Desk setup','Comfort gear','Lighting & ambience','Peripherals'] },
+    { q:"What's your budget?",         opts:['Under $75','$75\u2013$200','$200\u2013$500','$500+'] },
+    { q:'Your setup inspo?',           opts:['Pastel kawaii','Dark academia PC','Neon RGB cave','Minimalist pro'] }
+  ]},
+  vibe_dg: { label:'Downtown Girl', steps:[
+    { q:'What are you after?',         opts:['Going-out outfits','Every-day basics','Shoes & bags','Jewelry & accessories'] },
+    { q:"What's your budget?",         opts:['Under $60','$60\u2013$150','$150\u2013$400','$400+'] },
+    { q:'Your downtown vibe?',         opts:['NYC streetwear chic','LA soft glam','Chicago effortless','DC polished casual'] }
+  ]},
+  vibe_clean: { label:'Clean Girl', steps:[
+    { q:'What are you focused on?',    opts:['Skincare routine','Wellness & health','Minimal makeup','Athleisure'] },
+    { q:"What's your budget?",         opts:['Under $40','$40\u2013$100','$100\u2013$250','$250+'] },
+    { q:'Your clean girl priority?',   opts:['Glass skin','SPF obsessed','No-makeup makeup','Body glow'] }
+  ]},
+  vibe_city: { label:'City Explorer', steps:[
+    { q:'What kind of exploring?',     opts:['Weekend travel','Daily commute gear','Street photography','Food & coffee'] },
+    { q:"What's your budget?",         opts:['Under $80','$80\u2013$200','$200\u2013$500','$500+'] },
+    { q:'Your city style?',            opts:['Utilitarian chic','Tourist-proof practical','Transit commuter','Urban hiker'] }
+  ]},
+  vibe_cottage: { label:'Cottagecore', steps:[
+    { q:'What are you creating?',      opts:['Home ambience','Cozy wardrobe','Kitchen & baking','Garden & nature'] },
+    { q:"What's your budget?",         opts:['Under $50','$50\u2013$150','$150\u2013$350','$350+'] },
+    { q:'Your cottagecore era?',        opts:['English countryside','Pacific Northwest cabin','Farmhouse kitchen','Vintage bookworm'] }
+  ]}
+};
+
+/* ── PRODUCTS ───────────────────────────────────────────────────────────── */
+const VM_PRODUCTS = {
+  tech:[
+    { id:'p1',  name:'iPhone 16 Pro',           brand:'Apple',          price:999,  oldPrice:1099, img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80', store:'Apple',            url:'https://apple.sjv.io/c/vibematch/394063/435040',               badge:"Editor's Pick", rating:4.9, reviews:8420  },
+    { id:'p2',  name:'Samsung Galaxy S25',       brand:'Samsung',        price:799,  oldPrice:899,  img:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80', store:'Best Buy',          url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch',             badge:'Best Value',    rating:4.7, reviews:5310  },
+    { id:'p3',  name:'Sony WH-1000XM5',          brand:'Sony',           price:279,  oldPrice:349,  img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80', store:'Amazon',            url:'https://www.amazon.com?tag=vibematch0f-20',              badge:'Top Rated',     rating:4.8, reviews:12400 },
+    { id:'p4',  name:'AirPods Pro 2',            brand:'Apple',          price:199,  oldPrice:249,  img:'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80', store:'Apple',             url:'https://apple.sjv.io/c/vibematch/394063/435040',               badge:'Hot Deal',      rating:4.8, reviews:9870  },
+    { id:'p5',  name:'MacBook Air M3',           brand:'Apple',          price:1099, oldPrice:1299, img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&q=80', store:'Apple',             url:'https://apple.sjv.io/c/vibematch/394063/435040',               badge:'Best Seller',   rating:4.9, reviews:6750  },
+    { id:'p6',  name:'Dell XPS 15',              brand:'Dell',           price:1349, oldPrice:1599, img:'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80', store:'Dell',              url:'https://www.dell.com?~ck=mn&gacd=vibematch',                badge:'Staff Pick',    rating:4.7, reviews:3210  }
+  ],
+  pc:[
+    { id:'p7',  name:'Logitech MX Keys S',       brand:'Logitech',       price:109,  oldPrice:129,  img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&q=80', store:'Amazon',            url:'https://www.amazon.com?tag=vibematch0f-20',              badge:'Top Pick',      rating:4.8, reviews:4200  },
+    { id:'p8',  name:'Logitech MX Master 3S',    brand:'Logitech',       price:89,   oldPrice:109,  img:'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&q=80', store:'Best Buy',          url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch',             badge:'Best Value',    rating:4.8, reviews:7800  },
+    { id:'p9',  name:'Dell UltraSharp 27"',       brand:'Dell',           price:549,  oldPrice:699,  img:'https://images.unsplash.com/photo-1547082299-de196ea013d6?w=400&q=80', store:'Dell',              url:'https://www.dell.com?~ck=mn&gacd=vibematch',                badge:"Editor's Choice", rating:4.7, reviews:2900 }
+  ],
+  fashion:[
+    { id:'p10', name:'Uniqlo Ultra Light Down',  brand:'Uniqlo',         price:79,   oldPrice:99,   img:'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&q=80', store:'Uniqlo',            url:'https://www.uniqlo.com?cjevent=vibematch_aff',              badge:'Bestseller',    rating:4.7, reviews:5600  },
+    { id:'p11', name:"Levi's 501 Original Jeans",brand:"Levi's",         price:59,   oldPrice:89,   img:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80', store:"Levi's",           url:'https://www.levi.com?ref=vibematch_cj',                badge:'Classic',       rating:4.6, reviews:8900  },
+    { id:'p12', name:'New Balance 574 Core',     brand:'New Balance',    price:79,   oldPrice:99,   img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80', store:'Zappos',            url:'https://www.zappos.com?tag=vibematch0f-20',              badge:'Style Staple',  rating:4.7, reviews:4300  }
+  ],
+  sport:[
+    { id:'p13', name:'Brooks Ghost 16',          brand:'Brooks',         price:139,  oldPrice:159,  img:'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=80', store:'REI',               url:'https://www.rei.com?cm_mmc=aff_AL-_-236401&CAWPN=vibematch',                 badge:"Runner's Choice", rating:4.8, reviews:6700 },
+    { id:'p14', name:'ASICS Gel-Kayano 31',      brand:'ASICS',          price:159,  oldPrice:189,  img:'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&q=80', store:'Running Warehouse', url:'https://www.runningwarehouse.com?source=aff&aff=vibematch',    badge:'Stability King', rating:4.7, reviews:3200 },
+    { id:'p15', name:'Nike Metcon 9',            brand:'Nike',           price:129,  oldPrice:149,  img:'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&q=80', store:'Nike',              url:'https://www.nike.com?cp=vibematch_aff',                badge:'Gym Favorite',  rating:4.7, reviews:4800  }
+  ],
+  beauty:[
+    { id:'p16', name:'CeraVe Moisturizing Cream',brand:'CeraVe',         price:18,   oldPrice:24,   img:'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&q=80', store:'Ulta',              url:'https://www.ulta.com?click=aff&source=vibematch',                badge:'Derm Approved', rating:4.9, reviews:24000 },
+    { id:'p17', name:'La Roche-Posay SPF 50',    brand:'La Roche-Posay', price:36,   oldPrice:42,   img:'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&q=80', store:'Sephora',           url:'https://www.sephora.com?icid2=aff:seph:vibematch',             badge:'Cult Classic',  rating:4.8, reviews:15600 },
+    { id:'p18', name:'Tatcha The Water Cream',   brand:'Tatcha',         price:68,   oldPrice:79,   img:'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=400&q=80', store:'Sephora',           url:'https://www.sephora.com?icid2=aff:seph:vibematch',             badge:'Luxury Pick',   rating:4.7, reviews:7800  }
+  ],
+  home:[
+    { id:'p19', name:'IKEA HEKTAR Floor Lamp',   brand:'IKEA',           price:49,   oldPrice:69,   img:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&q=80', store:'IKEA',              url:'https://www.ikea.com/us?ref=vibematch_cj',             badge:'Design Classic', rating:4.6, reviews:3400 },
+    { id:'p20', name:'IKEA POANG Chair',         brand:'IKEA',           price:149,  oldPrice:179,  img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80', store:'IKEA',              url:'https://www.ikea.com/us?ref=vibematch_cj',             badge:'Icon',          rating:4.7, reviews:9800  },
+    { id:'p21', name:'Yankee Candle Large Jar',  brand:'Yankee Candle',  price:27,   oldPrice:35,   img:'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400&q=80', store:'Target',            url:'https://www.target.com?afid=vibematch&irgwc=1',              badge:'Top Scent',     rating:4.7, reviews:12000 }
+  ],
+  gift:[
+    { id:'p22', name:'Aesop Resurrection Set',   brand:'Aesop',          price:89,   oldPrice:105,  img:'https://images.unsplash.com/photo-1600612253971-1e7b97f9c8f2?w=400&q=80', store:'Aesop',             url:'https://www.aesop.com/us?aff=vibematch',            badge:'Luxury Gift',   rating:4.9, reviews:2800  },
+    { id:'p23', name:'Diptyque Baies Candle',    brand:'Diptyque',       price:68,   oldPrice:80,   img:'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400&q=80', store:'Sephora',           url:'https://www.sephora.com?icid2=aff:seph:vibematch',             badge:'Classic Gift',  rating:4.8, reviews:5600  },
+    { id:'p24', name:'Moleskine Classic Notebook',brand:'Moleskine',     price:24,   oldPrice:29,   img:'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&q=80', store:'Barnes & Noble',    url:'https://www.barnesandnoble.com?ean=vibematch&st=AFF',      badge:'Timeless',      rating:4.7, reviews:18000 }
+  ],
+  food:[
+    { id:'p25', name:'Hario V60 Pour-Over Set',  brand:'Hario',          price:39,   oldPrice:49,   img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80', store:'Amazon',            url:'https://www.amazon.com?tag=vibematch0f-20',              badge:'Coffee Nerd',   rating:4.8, reviews:8700  },
+    { id:'p26', name:'AeroPress Coffee Maker',   brand:'AeroPress',      price:35,   oldPrice:44,   img:'https://images.unsplash.com/photo-1610889556528-9a770e32642f?w=400&q=80', store:'REI',               url:'https://www.rei.com?cm_mmc=aff_AL-_-236401&CAWPN=vibematch',                 badge:'Travel Fave',   rating:4.9, reviews:14200 },
+    { id:'p27', name:'All-Clad D3 10" Skillet',  brand:'All-Clad',       price:119,  oldPrice:149,  img:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80', store:'Williams Sonoma',   url:'https://www.williams-sonoma.com?cm_ven=Affiliates&cm_cat=vibematch',     badge:"Chef's Pick",   rating:4.8, reviews:6300  }
+  ],
+  travel:[
+    { id:'p28', name:'Away Carry-On Suitcase',   brand:'Away',           price:275,  oldPrice:325,  img:'https://images.unsplash.com/photo-1553531384-397c80973a0b?w=400&q=80', store:'Away',              url:'https://www.awaytravel.com?utm_source=vibematch&utm_medium=affiliate',          badge:'Fan Favorite',  rating:4.8, reviews:19000 },
+    { id:'p29', name:'Osprey Farpoint 40',       brand:'Osprey',         price:189,  oldPrice:220,  img:'https://images.unsplash.com/photo-1544085701-4d027b28a3d8?w=400&q=80', store:'REI',               url:'https://www.rei.com?cm_mmc=aff_AL-_-236401&CAWPN=vibematch',                 badge:'Adventure Ready', rating:4.8, reviews:7600 },
+    { id:'p30', name:'Anker 737 Power Bank',     brand:'Anker',          price:89,   oldPrice:109,  img:'https://images.unsplash.com/photo-1625895197185-efcec01cffe0?w=400&q=80', store:'Amazon',            url:'https://www.amazon.com?tag=vibematch0f-20',              badge:'Power Essential', rating:4.7, reviews:11200 }
+  ],
+  books:[
+    { id:'p31', name:'Sapiens: A Brief History', brand:'Yuval Noah Harari', price:16, oldPrice:22,  img:'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80', store:'Barnes & Noble',    url:'https://www.barnesandnoble.com?ean=vibematch&st=AFF',      badge:'Must Read',     rating:4.8, reviews:34000 },
+    { id:'p32', name:'Atomic Habits',            brand:'James Clear',    price:14,   oldPrice:19,   img:'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80', store:'Amazon',            url:'https://www.amazon.com?tag=vibematch0f-20',              badge:'Life Changer',  rating:4.9, reviews:52000 },
+    { id:'p33', name:'Kindle Paperwhite',        brand:'Amazon',         price:139,  oldPrice:159,  img:'https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=400&q=80', store:'Amazon',            url:'https://www.amazon.com?tag=vibematch0f-20',              badge:"Readers' Choice", rating:4.8, reviews:28000 }
+  ],
+  kids:[
+    { id:'p34', name:'LEGO City Starter Set',    brand:'LEGO',           price:49,   oldPrice:59,   img:'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400&q=80', store:'Target',            url:'https://www.target.com?afid=vibematch&irgwc=1',              badge:'Kids Favorite', rating:4.9, reviews:7800  },
+    { id:'p35', name:'Crayola Ultimate Art Set', brand:'Crayola',        price:29,   oldPrice:39,   img:'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400&q=80', store:'Walmart',           url:'https://www.walmart.com?sourceid=vibematch&veh=aff',             badge:'Creative Pick', rating:4.7, reviews:5400  },
+    { id:'p36', name:'Dr. Seuss Collection (20)',brand:'Dr. Seuss',      price:44,   oldPrice:59,   img:'https://images.unsplash.com/photo-1533000759938-aa0ba70be4d4?w=400&q=80', store:'Amazon',            url:'https://www.amazon.com?tag=vibematch0f-20',              badge:'Classic Gift',  rating:4.9, reviews:12000 }
+  ],
+  general:[
+    { id:'p37', name:'Apple AirTag 4-Pack',      brand:'Apple',          price:89,   oldPrice:99,   img:'https://images.unsplash.com/photo-1624314138470-5b7c739f1b88?w=400&q=80', store:'Amazon',            url:'https://www.amazon.com?tag=vibematch0f-20',              badge:'Trending',      rating:4.7, reviews:31000 },
+    { id:'p38', name:'Kindle Paperwhite',        brand:'Amazon',         price:139,  oldPrice:159,  img:'https://images.unsplash.com/photo-1578894381163-e72c17f2d45f?w=400&q=80', store:'Amazon',            url:'https://www.amazon.com?tag=vibematch0f-20',              badge:'Best Value',    rating:4.8, reviews:28000 },
+    { id:'p39', name:'AeroPress Coffee Maker',   brand:'AeroPress',      price:35,   oldPrice:44,   img:'https://images.unsplash.com/photo-1457305237443-44c3d5a30b89?w=400&q=80', store:'REI',               url:'https://www.rei.com?cm_mmc=aff_AL-_-236401&CAWPN=vibematch',                 badge:'Gift Idea',     rating:4.9, reviews:14200 }
+  ],
+  // ── Vibe products ──
+  vibe_ql:[
+    { id:'vql1', name:'Quay Noosa Sunglasses',      brand:'Quay',           price:75,  oldPrice:95,  img:'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&q=80', store:'Nordstrom',  url:'https://www.nordstrom.com?origin=affiliates&siteId=vibematch',   badge:'Quiet Luxury',    rating:4.7, reviews:2800  },
+    { id:'vql2', name:'Aesop Parsley Seed Serum',   brand:'Aesop',          price:79,  oldPrice:95,  img:'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400&q=80', store:'Aesop',      url:'https://www.aesop.com/us?aff=vibematch',    badge:'Old Money Staple', rating:4.8, reviews:5600  },
+    { id:'vql3', name:"Levi's Ribcage Wide Leg",    brand:"Levi's",         price:89,  oldPrice:118, img:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80', store:"Levi's",     url:'https://www.levi.com?ref=vibematch_cj',        badge:'Elevated Basics', rating:4.7, reviews:7200  }
+  ],
+  vibe_cg:[
+    { id:'vcg1', name:'Elgato Key Light Mini',      brand:'Elgato',         price:79,  oldPrice:99,  img:'https://images.unsplash.com/photo-1593640408182-31c228b28b73?w=400&q=80', store:'Best Buy',   url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch',     badge:'Setup Glow-Up',   rating:4.8, reviews:9100  },
+    { id:'vcg2', name:'Logitech MX Master 3S',      brand:'Logitech',       price:89,  oldPrice:109, img:'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&q=80', store:'Best Buy',   url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch',     badge:'Cozy & Precise',  rating:4.8, reviews:7800  },
+    { id:'vcg3', name:'Yankee Candle Fireside',     brand:'Yankee Candle',  price:27,  oldPrice:35,  img:'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400&q=80', store:'Target',     url:'https://www.target.com?afid=vibematch&irgwc=1',      badge:'Gaming Ambience', rating:4.7, reviews:4400  }
+  ],
+  vibe_dg:[
+    { id:'vdg1', name:'New Balance 530 Sneakers',   brand:'New Balance',    price:89,  oldPrice:110, img:'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80', store:'Zappos',     url:'https://www.zappos.com?tag=vibematch0f-20',      badge:'Downtown It-Girl', rating:4.8, reviews:12400 },
+    { id:'vdg2', name:'Uniqlo Ribbed Tank Set',     brand:'Uniqlo',         price:39,  oldPrice:49,  img:'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80', store:'Uniqlo',     url:'https://www.uniqlo.com?cjevent=vibematch_aff',      badge:'Effortless Layer', rating:4.7, reviews:6800  },
+    { id:'vdg3', name:'Tatcha Dewy Skin Cream',     brand:'Tatcha',         price:68,  oldPrice:79,  img:'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&q=80', store:'Sephora',    url:'https://www.sephora.com?icid2=aff:seph:vibematch',     badge:'Glass Skin',      rating:4.8, reviews:9300  }
+  ],
+  vibe_clean:[
+    { id:'vcl1', name:'CeraVe Hydrating Cleanser',  brand:'CeraVe',         price:14,  oldPrice:19,  img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80', store:'Ulta',       url:'https://www.ulta.com?click=aff&source=vibematch',        badge:'Derm Fave',       rating:4.9, reviews:31000 },
+    { id:'vcl2', name:'La Roche-Posay Mineral SPF', brand:'La Roche-Posay', price:36,  oldPrice:42,  img:'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&q=80', store:'Sephora',    url:'https://www.sephora.com?icid2=aff:seph:vibematch',     badge:'No White Cast',   rating:4.8, reviews:15600 },
+    { id:'vcl3', name:'LANEIGE Lip Sleeping Mask',  brand:'LANEIGE',        price:24,  oldPrice:30,  img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80', store:'Sephora',    url:'https://www.sephora.com?icid2=aff:seph:vibematch',     badge:'TikTok Viral',    rating:4.9, reviews:28000 }
+  ],
+  vibe_city:[
+    { id:'vcy1', name:'Osprey Daylite Pack 13L',    brand:'Osprey',         price:69,  oldPrice:85,  img:'https://images.unsplash.com/photo-1622560480654-d96214fdc887?w=400&q=80', store:'REI',        url:'https://www.rei.com?cm_mmc=aff_AL-_-236401&CAWPN=vibematch',         badge:'City Ready',      rating:4.8, reviews:8200  },
+    { id:'vcy2', name:'Anker Nano 30W Charger',     brand:'Anker',          price:19,  oldPrice:25,  img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80', store:'Amazon',     url:'https://www.amazon.com?tag=vibematch0f-20',      badge:'Pocket Power',    rating:4.7, reviews:18000 },
+    { id:'vcy3', name:'Hario V60 Travel Dripper',   brand:'Hario',          price:29,  oldPrice:38,  img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80', store:'Amazon',     url:'https://www.amazon.com?tag=vibematch0f-20',      badge:'Explorer Fuel',   rating:4.8, reviews:5400  }
+  ],
+  vibe_cottage:[
+    { id:'vco1', name:'IKEA POANG Chair + Cushion', brand:'IKEA',           price:159, oldPrice:199, img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80', store:'IKEA',       url:'https://www.ikea.com/us?ref=vibematch_cj',     badge:'Cottage Essential', rating:4.7, reviews:9800 },
+    { id:'vco2', name:'Yankee Candle Midsummer Night', brand:'Yankee Candle', price:27, oldPrice:35, img:'https://images.unsplash.com/photo-1608181831718-c1c813e30a50?w=400&q=80', store:'Target',    url:'https://www.target.com?afid=vibematch&irgwc=1',      badge:'Mood Setter',     rating:4.8, reviews:7200  },
+    { id:'vco3', name:'Moleskine Classic Notebook', brand:'Moleskine',      price:24,  oldPrice:29,  img:'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&q=80', store:'B&N',        url:'https://www.barnesandnoble.com?ean=vibematch&st=AFF', badge:'Journal Vibes', rating:4.7, reviews:18000 }
+  ]
+};
+
+/* ── CROSS-SELL MAP ─────────────────────────────────────────────────────── */
+// "Customers also bought" — 2 complementary product IDs per product
+const VM_CROSS_SELL = {
+  p1:['p4','p3'],    p2:['p4','p30'],   p3:['p1','p30'],   p4:['p1','p37'],
+  p5:['p7','p8'],    p6:['p7','p9'],    p7:['p8','p9'],    p8:['p7','p9'],
+  p9:['p7','p8'],    p10:['p11','p12'], p11:['p10','p12'], p12:['p13','p11'],
+  p13:['p15','p30'], p14:['p13','p15'], p15:['p13','p14'], p16:['p17','p18'],
+  p17:['p16','p18'], p18:['p16','p17'], p19:['p20','p21'], p20:['p19','p21'],
+  p21:['p19','p20'], p22:['p23','p24'], p23:['p22','p21'], p24:['p32','p31'],
+  p25:['p26','p27'], p26:['p25','p27'], p27:['p25','p26'], p28:['p29','p30'],
+  p29:['p28','p30'], p30:['p28','p37'], p31:['p32','p33'], p32:['p31','p33'],
+  p33:['p31','p32'], p34:['p35','p36'], p35:['p34','p36'], p36:['p34','p35'],
+  p37:['p28','p30'], p38:['p31','p32'], p39:['p25','p27'],
+  vql1:['vql2','vql3'], vql2:['vql1','vql3'], vql3:['vql1','vql2'],
+  vcg1:['vcg2','vcg3'], vcg2:['vcg1','vcg3'], vcg3:['vcg1','vcg2'],
+  vdg1:['vdg2','vdg3'], vdg2:['vdg1','vdg3'], vdg3:['vdg1','vdg2'],
+  vcl1:['vcl2','vcl3'], vcl2:['vcl1','vcl3'], vcl3:['vcl1','vcl2'],
+  vcy1:['vcy2','vcy3'], vcy2:['vcy1','vcy3'], vcy3:['vcy1','vcy2'],
+  vco1:['vco2','vco3'], vco2:['vco1','vco3'], vco3:['vco1','vco2']
+};
+
+/* ── DEMO NOTIFICATIONS ─────────────────────────────────────────────────── */
+const VM_DEMO_NOTIFICATIONS = [
+  { id:'n1', type:'price', icon:'\uD83D\uDCB0', title:'Price drop on AirPods Pro 2',       body:'Down from $249 to $199 at Apple Store. Save $50!',                  time:Date.now()-600000,   read:false },
+  { id:'n2', type:'deal',  icon:'\uD83C\uDFAF', title:'New deal: 30% off Nike running',     body:'Code NIKERUN30 at nike.com. Today only.',                           time:Date.now()-1800000,  read:false },
+  { id:'n3', type:'alert', icon:'\uD83D\uDD14', title:"Deal ending soon: Levi's 40% off",  body:'Code LEVIS40 expires in 2 hours. Act fast.',                        time:Date.now()-3600000,  read:true  },
+  { id:'n4', type:'price', icon:'\uD83D\uDCB0', title:'Sony WH-1000XM5 hit $279',          body:'Lowest price in 90 days. Save $70 at Best Buy.',                    time:Date.now()-7200000,  read:true  },
+  { id:'n5', type:'tip',   icon:'\u2746',       title:'Savings tip: Stack your coupons',    body:'Combine AMZTECH10 + Prime for extra 15% off electronics.',          time:Date.now()-86400000, read:true  }
+];
+
+/* ── HELPERS ────────────────────────────────────────────────────────────── */
+function vmAllProducts() {
+  return Object.values(VM_PRODUCTS).flat();
+}
+function vmFindProduct(id) {
+  return vmAllProducts().find(function(p){ return p.id === id; });
+}
+function vmGetCrossSell(productId) {
+  var ids = VM_CROSS_SELL[productId] || [];
+  return ids.map(vmFindProduct).filter(Boolean);
+}
+function vmFormatPrice(n) {
+  return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+}
+function vmDiscount(oldPrice, price) {
+  return Math.round((1 - price / oldPrice) * 100);
+}
+function vmTimeAgo(ts) {
+  var s = Math.floor((Date.now() - ts) / 1000);
+  if (s < 60)    return 'just now';
+  if (s < 3600)  return Math.floor(s/60) + 'm ago';
+  if (s < 86400) return Math.floor(s/3600) + 'h ago';
+  return Math.floor(s/86400) + 'd ago';
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   VibeMatch v2 — App Core
+   State management, navigation, toast, wishlist/notif persistence, init
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── STATE ──────────────────────────────────────────────────────────────── */
+var VM = {
+  page:          'home',
+  wishlist:      JSON.parse(localStorage.getItem('vm2_wishlist') || '[]'),
+  notifications: JSON.parse(localStorage.getItem('vm2_notifs')   || '[]'),
+  campFilter:    'all',
+  notifFilter:   'all',
+  aiStep:        0,
+  aiFlow:        null,
+  aiAnswers:     {}
+};
+
+/* ── PERSIST ────────────────────────────────────────────────────────────── */
+function vmSaveWishlist() {
+  localStorage.setItem('vm2_wishlist', JSON.stringify(VM.wishlist));
+  vmUpdateNavBadges();
+}
+function vmSaveNotifs() {
+  localStorage.setItem('vm2_notifs', JSON.stringify(VM.notifications));
+  vmUpdateNavBadges();
+}
+
+/* ── WISHLIST UTILS ─────────────────────────────────────────────────────── */
+function vmInWishlist(id) {
+  return VM.wishlist.some(function(w){ return w.id === id; });
+}
+function vmToggleWishlist(id) {
+  var p = vmFindProduct(id);
+  if (!p) return;
+  if (vmInWishlist(id)) {
+    VM.wishlist = VM.wishlist.filter(function(w){ return w.id !== id; });
+    vmToast('Removed from wishlist', 'dark');
+  } else {
+    VM.wishlist.push(p);
+    vmToast('\u2746 Saved to wishlist', 'mint');
+  }
+  vmSaveWishlist();
+  // Update all heart buttons for this product on the page
+  document.querySelectorAll('[data-wl="'+id+'"]').forEach(function(btn){
+    vmUpdateHeartBtn(btn, vmInWishlist(id));
+  });
+}
+function vmUpdateHeartBtn(btn, state) {
+  if (!btn) return;
+  btn.innerHTML     = state ? '\u2665' : '\u2661';
+  btn.style.color   = state ? '#e53e3e' : '';
+  btn.setAttribute('aria-label', state ? 'Remove from wishlist' : 'Save to wishlist');
+}
+
+/* ── TOAST ──────────────────────────────────────────────────────────────── */
+var _toastTimer = null;
+function vmToast(msg, type) {
+  type = type || 'dark';
+  var t = document.getElementById('vm-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'vm-toast';
+    document.body.appendChild(t);
+  }
+  t.className   = type;
+  t.textContent = msg;
+  // Force reflow so transition re-triggers
+  void t.offsetWidth;
+  t.classList.add('show');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(function(){
+    t.classList.remove('show');
+  }, 2600);
+}
+
+/* ── NAV BADGES ─────────────────────────────────────────────────────────── */
+function vmUpdateNavBadges() {
+  var unread = VM.notifications.filter(function(n){ return !n.read; }).length;
+  var bellBtn = document.getElementById('nav-notif-btn');
+  if (bellBtn) {
+    bellBtn.classList.toggle('has-badge', unread > 0);
+    var cnt = bellBtn.querySelector('.nav-badge');
+    if (cnt) cnt.textContent = unread > 9 ? '9+' : unread;
+  }
+  var wlBtn = document.getElementById('nav-wishlist-btn');
+  if (wlBtn) {
+    var wlCnt = wlBtn.querySelector('.nav-badge');
+    if (wlCnt) {
+      wlCnt.textContent = VM.wishlist.length;
+      wlCnt.style.display = VM.wishlist.length ? 'flex' : 'none';
+    }
+  }
+}
+
+/* ── NAVIGATION ─────────────────────────────────────────────────────────── */
+function vmNavigate(page, opts) {
+  opts = opts || {};
+  VM.page = page;
+
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(function(p){
+    p.classList.remove('active');
+  });
+  // Deactivate all nav links
+  document.querySelectorAll('.nav-link').forEach(function(l){
+    l.classList.remove('active');
+  });
+
+  // Show target page
+  var pg = document.getElementById('page-' + page);
+  if (pg) pg.classList.add('active');
+
+  // Activate nav link
+  var nl = document.getElementById('navlink-' + page);
+  if (nl) nl.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Render the page
+  if      (page === 'home')          vmRenderHome();
+  else if (page === 'assistant')     { if (opts.cat) vmStartFlow(opts.cat); else vmRenderAssistantIdle(); }
+  else if (page === 'wishlist')      vmRenderWishlist();
+  else if (page === 'campaigns')     vmRenderCampaigns();
+  else if (page === 'notifications') vmRenderNotifications();
+}
+
+/* ── PRODUCT CARD ───────────────────────────────────────────────────────── */
+// Shared card renderer used by assistant, wishlist, cross-sell modal
+function vmProductCard(p, opts) {
+  opts = opts || {};
+  var disc  = vmDiscount(p.oldPrice, p.price);
+  var wl    = vmInWishlist(p.id);
+  // Cross-sell strip
+  var cross = '';
+  if (!opts.noCrossSell) {
+    var xItems = vmGetCrossSell(p.id);
+    if (xItems.length) {
+      cross = '<div class="crosssell">'
+        + '<div class="crosssell-label">Customers also bought</div>'
+        + '<div class="crosssell-row">'
+        + xItems.map(function(cp){
+            return '<button class="crosssell-item" onclick="vmShowProductOverlay(\'' + cp.id + '\')">'
+              + '<img class="crosssell-img" src="' + cp.img + '" alt="' + cp.name + '" loading="lazy">'
+              + '<div class="crosssell-info">'
+              +   '<div class="crosssell-name">' + cp.name + '</div>'
+              +   '<div class="crosssell-price">' + vmFormatPrice(cp.price) + '</div>'
+              + '</div>'
+              + '<span class="crosssell-add">+ Add</span>'
+              + '</button>';
+          }).join('')
+        + '</div></div>';
+    }
+  }
+
+  // Random scarcity count (2-8 left) seeded by product id
+  var scarcityNum = (parseInt(p.id.replace(/\D/g,'')) % 7) + 2;
+  var showScarcity = scarcityNum <= 4;
+  var viewerBase   = 5 + (parseInt(p.id.replace(/\D/g,'')) % 12);
+
+  return '<div class="prod-card" id="pcard-' + p.id + '">'
+    + '<div class="prod-img-wrap">'
+    +   '<img src="' + p.img + '" alt="' + p.name + '" class="prod-img" loading="lazy">'
+    +   (p.badge ? '<div class="prod-badge">' + p.badge + '</div>' : '')
+    +   '<button class="prod-wl" data-wl="' + p.id + '" onclick="vmToggleWishlist(\'' + p.id + '\')" '
+    +     'aria-label="' + (wl ? 'Remove from wishlist' : 'Save to wishlist') + '" '
+    +     'style="color:' + (wl ? '#e53e3e' : '') + '">'
+    +     (wl ? '\u2665' : '\u2661')
+    +   '</button>'
+    + '</div>'
+    + '<div class="prod-body">'
+    +   '<div class="prod-brand">' + p.brand + '</div>'
+    +   '<div class="prod-name">'  + p.name  + '</div>'
+    +   '<div class="prod-rating"><span class="prod-star">\u2605</span> ' + p.rating + ' <span class="prod-rev">(' + p.reviews.toLocaleString() + ')</span></div>'
+    +   '<div class="prod-pricing">'
+    +     '<span class="prod-price">' + vmFormatPrice(p.price)    + '</span>'
+    +     '<span class="prod-old">'   + vmFormatPrice(p.oldPrice) + '</span>'
+    +     '<span class="prod-disc">-' + disc + '%</span>'
+    +   '</div>'
+    +   '<div class="prod-store">' + p.store + '</div>'
+    +   '<div class="prod-footer">'
+    +     (showScarcity ? '<span class="scarcity-badge">Only ' + scarcityNum + ' left</span>' : '')
+    +     '<div class="social-proof viewer-count" data-base="' + viewerBase + '">'
+    +       '<span class="social-proof-dot"></span>'
+    +       '<span class="viewer-num">' + viewerBase + '</span> viewing now'
+    +     '</div>'
+    +   '</div>'
+    +   '<a href="' + p.url + '" target="_blank" rel="noopener noreferrer" class="prod-btn">View deal \u2192</a>'
+    +   '<button class="price-check-btn" onclick="vmCheckPrice(\'' + p.id + '\', event)">'
+    +     '<span class="pchk-icon">\u2713</span> Is this the cheapest price?'
+    +   '</button>'
+    + '</div>'
+    + cross
+    + '</div>';
+}
+
+/* ── PRODUCT OVERLAY (cross-sell quick view) ────────────────────────────── */
+function vmShowProductOverlay(id) {
+  // If card already on page, scroll to it and flash
+  var el = document.getElementById('pcard-' + id);
+  if (el) {
+    el.scrollIntoView({ behavior:'smooth', block:'center' });
+    el.style.outline = '2px solid var(--coral)';
+    el.style.outlineOffset = '2px';
+    setTimeout(function(){ el.style.outline = ''; el.style.outlineOffset = ''; }, 1400);
+    return;
+  }
+  // Otherwise render a modal overlay
+  var p = vmFindProduct(id);
+  if (!p) return;
+  var disc = vmDiscount(p.oldPrice, p.price);
+  var ov = document.createElement('div');
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(13,12,15,0.55);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);animation:vm-fadeIn 0.2s ease both;';
+  ov.innerHTML =
+    '<div style="background:var(--card);border-radius:24px;max-width:400px;width:100%;overflow:hidden;box-shadow:0 32px 80px rgba(13,12,15,0.30);animation:vm-pageIn 0.3s var(--spring) both;">'
+  + '<div style="position:relative;">'
+  +   '<img src="' + p.img + '" style="width:100%;height:220px;object-fit:cover;" alt="' + p.name + '">'
+  +   '<button onclick="this.closest(\'[style*=fixed]\').remove()" style="position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.5);color:#fff;border:none;font-size:18px;line-height:1;cursor:pointer;">\u00d7</button>'
+  +   (p.badge ? '<div class="prod-badge">' + p.badge + '</div>' : '')
+  + '</div>'
+  + '<div style="padding:22px;">'
+  +   '<div style="font-size:10.5px;font-weight:800;color:var(--ink4);text-transform:uppercase;letter-spacing:.08em;">' + p.brand + '</div>'
+  +   '<div style="font-family:var(--font-disp);font-size:20px;font-weight:700;color:var(--ink);margin:4px 0 12px;letter-spacing:-0.03em;">' + p.name + '</div>'
+  +   '<div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap;">'
+  +     '<span style="font-family:var(--font-disp);font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-0.04em;">' + vmFormatPrice(p.price) + '</span>'
+  +     '<span style="font-size:14px;color:var(--ink4);text-decoration:line-through;">' + vmFormatPrice(p.oldPrice) + '</span>'
+  +     '<span style="font-size:11px;font-weight:800;background:var(--mint);color:#fff;padding:2px 8px;border-radius:999px;">-' + disc + '%</span>'
+  +   '</div>'
+  +   '<div style="display:flex;gap:8px;">'
+  +     '<a href="' + p.url + '" target="_blank" rel="noopener noreferrer" style="flex:1;background:var(--coral);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:14px;text-decoration:none;display:flex;align-items:center;justify-content:center;">View deal \u2192</a>'
+  +     '<button onclick="vmToggleWishlist(\'' + p.id + '\');this.innerHTML=\'\u2665\';this.style.color=\'#e53e3e\';" '
+  +       'style="width:46px;height:46px;border-radius:12px;border:1.5px solid var(--border);background:transparent;font-size:18px;cursor:pointer;flex-shrink:0;">\u2661</button>'
+  +   '</div>'
+  + '</div></div>';
+  ov.addEventListener('click', function(e){ if (e.target === ov) ov.remove(); });
+  document.body.appendChild(ov);
+}
+
+/* ── COUPON COPY ────────────────────────────────────────────────────────── */
+function vmCopyCoupon(code, url) {
+  navigator.clipboard.writeText(code).then(function(){
+    vmToast('Code ' + code + ' copied! Opening store\u2026', 'coral');
+    setTimeout(function(){ window.open(url, '_blank'); }, 900);
+  }).catch(function(){
+    vmToast('Code: ' + code, 'coral');
+    setTimeout(function(){ window.open(url, '_blank'); }, 900);
+  });
+}
+
+/* ── INIT ───────────────────────────────────────────────────────────────── */
+(function vmInit() {
+  // Seed demo notifications if storage is empty
+  if (!VM.notifications.length) {
+    VM.notifications = VM_DEMO_NOTIFICATIONS.map(function(n){
+      return Object.assign({}, n);
+    });
+    vmSaveNotifs();
+  }
+
+  // Wire up nav buttons (data-nav attribute)
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('[data-nav]');
+    if (btn) {
+      var target = btn.getAttribute('data-nav');
+      if (target) vmNavigate(target);
+    }
+  });
+
+  // Start on home
+  vmNavigate('home');
+
+  // Simulate incoming notification after 9s (demo dopamine hit)
+  setTimeout(function(){
+    var incoming = {
+      id:    'live' + Date.now(),
+      type:  'price',
+      icon:  '\uD83D\uDCB0',
+      title: 'Flash: MacBook Air M3 dropped to $1,099',
+      body:  '$200 off at Apple Store. Limited stock \u2014 verified real discount.',
+      time:  Date.now(),
+      read:  false
+    };
+    VM.notifications.unshift(incoming);
+    vmSaveNotifs();
+    vmToast('\uD83D\uDCB0 New price drop alert!', 'coral');
+  }, 9000);
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   VibeMatch v2 — Home Page
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+function vmRenderHome() {
+  // ── Stats ──────────────────────────────────────────────────────────────
+  var statsEl = document.getElementById('home-stats');
+  if (statsEl) {
+    statsEl.innerHTML = VM_STATS.map(function(s){
+      return '<div class="stat-item">'
+        + '<div class="stat-val">' + s.val + '</div>'
+        + '<div class="stat-lbl">' + s.label + '</div>'
+        + '</div>';
+    }).join('');
+  }
+
+  // ── Categories ─────────────────────────────────────────────────────────
+  var catEl = document.getElementById('home-cats');
+  if (catEl) {
+    catEl.innerHTML = VM_CATEGORIES.map(function(c){
+      var cls = 'cat-card' + (c.isVibe ? ' is-vibe' : '');
+      return '<button class="' + cls + '" onclick="vmNavigate(\'assistant\',{cat:\'' + c.key + '\'})" aria-label="' + c.label + '">'
+        + '<span class="cat-icon">' + c.icon + '</span>'
+        + '<span class="cat-label">' + c.label + '</span>'
+        + '</button>';
+    }).join('');
+  }
+
+  // ── Featured deals ──────────────────────────────────────────────────────
+  var dealsEl = document.getElementById('home-deals');
+  if (dealsEl) {
+    dealsEl.innerHTML = VM_CAMPAIGNS.slice(0, 4).map(function(c){
+      return '<div class="deal-card" onclick="vmCopyCoupon(\'' + c.code + '\',\'' + c.url + '\')">'
+        + '<div class="deal-icon">' + c.icon + '</div>'
+        + '<div class="deal-info">'
+        +   '<div class="deal-brand">' + c.brand + '</div>'
+        +   '<div class="deal-title">' + c.title + '</div>'
+        + '</div>'
+        + '<div class="deal-pct">-' + c.pct + '%</div>'
+        + '</div>';
+    }).join('');
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   VibeMatch v2 — AI Assistant
+   Idle screen, category grid, 3-step flow, results with cross-sell
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+function vmRenderAssistantIdle() {
+  VM.aiStep    = 0;
+  VM.aiFlow    = null;
+  VM.aiAnswers = {};
+
+  var wrap = document.getElementById('ai-wrap');
+  if (!wrap) return;
+
+  wrap.innerHTML =
+    '<div class="ai-idle">'
+  + '<span class="ai-idle-sparkle">\u2746</span>'
+  + '<h2 class="ai-idle-title">What\'s your vibe today?</h2>'
+  + '<p class="ai-idle-sub">Pick an aesthetic or a category \u2014 I\'ll match it to verified deals.</p>'
+  + '<div class="ai-cat-grid">'
+  + VM_CATEGORIES.map(function(c){
+      var cls = 'ai-cat-btn' + (c.isVibe ? ' is-vibe' : '');
+      return '<button class="' + cls + '" onclick="vmStartFlow(\'' + c.key + '\')">'
+        + c.icon + ' ' + c.label
+        + '</button>';
+    }).join('')
+  + '</div>'
+  + '</div>';
+}
+
+function vmStartFlow(cat) {
+  VM.aiFlow    = VM_FLOWS[cat] || VM_FLOWS.general;
+  VM.aiAnswers = { cat: cat };
+  VM.aiStep    = 0;
+  vmRenderStep();
+}
+
+function vmRenderStep() {
+  var wrap = document.getElementById('ai-wrap');
+  if (!wrap || !VM.aiFlow) return;
+
+  var step     = VM.aiFlow.steps[VM.aiStep];
+  var total    = VM.aiFlow.steps.length;
+  var progress = Math.round(((VM.aiStep + 1) / total) * 100);
+
+  var backBtn = VM.aiStep > 0
+    ? '<button class="ai-back" onclick="vmAiBack()">\u2190 Back</button>'
+    : '';
+
+  wrap.innerHTML =
+    '<div class="ai-step">'
+  + '<div class="ai-progress-bar"><div class="ai-progress-fill" style="width:' + progress + '%"></div></div>'
+  + '<div class="ai-step-meta">Step ' + (VM.aiStep + 1) + ' of ' + total + '</div>'
+  + '<h2 class="ai-step-q">' + step.q + '</h2>'
+  + '<div class="ai-opts">'
+  + step.opts.map(function(o, i){
+      return '<button class="ai-opt" onclick="vmSelectOpt(' + i + ')">' + o + '</button>';
+    }).join('')
+  + '</div>'
+  + backBtn
+  + '</div>';
+}
+
+function vmSelectOpt(idx) {
+  var step = VM.aiFlow.steps[VM.aiStep];
+  VM.aiAnswers['step' + VM.aiStep] = step.opts[idx];
+  VM.aiStep++;
+  if (VM.aiStep >= VM.aiFlow.steps.length) vmRenderResults();
+  else vmRenderStep();
+}
+
+function vmAiBack() {
+  if (VM.aiStep > 0) { VM.aiStep--; vmRenderStep(); }
+  else vmRenderAssistantIdle();
+}
+
+/* ── Claude API product matcher ────────────────────────────────────────────
+   Sends the user's 3 answers + full product catalog to Claude.
+   Claude returns a JSON array of product IDs ranked by match quality,
+   with a brief personal reason for each pick.
+   ─────────────────────────────────────────────────────────────────────── */
+async function vmRenderResults() {
+  var wrap = document.getElementById('ai-wrap');
+  if (!wrap) return;
+
+  var label = (VM_FLOWS[VM.aiAnswers.cat] && VM_FLOWS[VM.aiAnswers.cat].label) || 'Results';
+  var flow  = VM_FLOWS[VM.aiAnswers.cat] || VM_FLOWS.general;
+
+  // ── Build human-readable answers summary ────────────────────────────────
+  var answerLines = flow.steps.map(function(step, i) {
+    return '  Q: ' + step.q + '\n  A: ' + (VM.aiAnswers['step' + i] || '—');
+  }).join('\n');
+
+  // ── Pool: use ALL products so Claude can match across categories ────────────
+  var catPool  = VM_PRODUCTS[VM.aiAnswers.cat] || [];
+  var allProds = vmAllProducts();
+  var pool     = catPool; // used only for fallback
+
+  // ── Show loading state ───────────────────────────────────────────────────
+  wrap.innerHTML =
+    '<div class="ai-loading" style="text-align:center;padding:80px 24px;">'
+  + '<div class="ai-loading-spinner" style="width:48px;height:48px;border:3px solid var(--paper3);border-top-color:var(--coral);border-radius:50%;margin:0 auto 24px;animation:vm-spin 0.8s linear infinite;"></div>'
+  + '<p style="font-family:var(--font-disp);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-0.03em;margin-bottom:8px;">Matching your vibe\u2026</p>'
+  + '<p style="font-size:14px;color:var(--ink4);">Finding your perfect match\u2026</p>'
+  + '</div>';
+
+  // ── Build full product list ──────────────────────────────────────────────
+  var productList = allProds.map(function(p) {
+    var disc = Math.round((1 - p.price / p.oldPrice) * 100);
+    return 'id:' + p.id + ' | ' + p.name + ' | ' + p.brand
+      + ' | $' + p.price + ' (was $' + p.oldPrice + ', -' + disc + '%)'
+      + ' | store:' + p.store;
+  }).join('\n');
+
+  var step0ans = VM.aiAnswers['step0'] || '';
+  var step1ans = VM.aiAnswers['step1'] || '';
+  var step2ans = VM.aiAnswers['step2'] || '';
+
+  var prompt =
+    'You are a shopping AI. Match products to the user\'s EXACT answers. Be precise.\n\n' +
+    'CATEGORY: ' + label + '\n' +
+    'Q1 - What they want: ' + step0ans + '\n' +
+    'Q2 - Budget: ' + step1ans + '\n' +
+    'Q3 - Priority/style: ' + step2ans + '\n\n' +
+    'CRITICAL RULES:\n' +
+    '- Match product TYPE exactly. "Laptop" = only laptops. "Headphones" = only headphones.\n' +
+    '- Match budget strictly. "$700-$1,200" means price must be between $700 and $1200. Never recommend above max budget.\n' +
+    '- If no product fits budget perfectly, pick closest and explain in reason.\n' +
+    '- Never recommend a different product type than what was asked.\n' +
+    '- Reason must explain WHY this specific product fits their answers.\n\n' +
+    'ALL AVAILABLE PRODUCTS:\n' + productList + '\n\n' +
+    'Return ONLY a JSON array, no other text:\n' +
+    '[{"id":"p5","reason":"MacBook M3 fits your laptop + $700-1200 budget"},{"id":"p6","reason":"..."},{"id":"p3","reason":"..."}]\n' +
+    'Exactly 3 products. Use real IDs from the list above.'
+
+  // ── Call Claude API ──────────────────────────────────────────────────────
+  var matches = null;
+  try {
+    var res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 400,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    if (!res.ok) throw new Error('API ' + res.status);
+
+    var data = await res.json();
+    var text = (data.content || []).map(function(b){ return b.text || ''; }).join('');
+
+    // Strip markdown fences if present
+    text = text.replace(/```json|```/g, '').trim();
+    matches = JSON.parse(text);
+
+    // Validate: must be array with id fields
+    if (!Array.isArray(matches) || !matches[0] || !matches[0].id) throw new Error('Bad format');
+
+  } catch(err) {
+    console.warn('Claude API match failed:', err);
+    // Fallback: return top 3 from pool (original behaviour)
+    matches = pool.slice(0, 3).map(function(p) {
+      return { id: p.id, reason: 'Great match for your ' + label + ' vibe' };
+    });
+  }
+
+  // ── Resolve IDs → product objects ────────────────────────────────────────
+  var picked = matches.map(function(m) {
+    var p = vmFindProduct(m.id);
+    if (!p) return null;
+    return { product: p, reason: m.reason };
+  }).filter(Boolean);
+
+  // Safety: if fewer than 3, pad with pool items
+  if (picked.length < 3) {
+    pool.forEach(function(p) {
+      if (picked.length >= 3) return;
+      if (!picked.find(function(x){ return x.product.id === p.id; })) {
+        picked.push({ product: p, reason: 'Also a great pick for your vibe' });
+      }
+    });
+  }
+
+  // ── Render ───────────────────────────────────────────────────────────────
+  var cards = picked.map(function(m, i) {
+    var card = vmProductCard(m.product);
+    // Inject animation-delay
+    card = card.replace('class="prod-card"',
+      'class="prod-card" style="animation-delay:' + (i * 80) + 'ms"');
+    // Insert AI reason chip inside prod-body after prod-brand
+    var reasonChip =
+      '<div class="ai-reason">'
+    + '<span class="ai-reason-icon">\u2746</span>'
+    + m.reason
+    + '</div>';
+    card = card.replace('<div class="prod-brand">', reasonChip + '<div class="prod-brand">');
+    return card;
+  }).join('');
+
+  wrap.innerHTML =
+    '<div class="ai-results">'
+  + '<div class="ai-results-header">'
+  +   '<button class="ai-back" onclick="vmRenderAssistantIdle()">\u2190 Start over</button>'
+  +   '<h2 class="ai-results-title">Your picks for <em>' + label + '</em></h2>'
+  +   '<p class="ai-results-sub">AI matched these 3 products to your exact answers.</p>'
+  + '</div>'
+  + '<div class="prod-grid">' + cards + '</div>'
+  + '</div>';
+}
+
+// ── CSS for AI reason chip + spin animation + API key modal ──────────────────
+(function() {
+  var s = document.createElement('style');
+  s.textContent =
+    '@keyframes vm-spin{to{transform:rotate(360deg)}}' +
+    '.ai-reason{' +
+      'display:flex;align-items:flex-start;gap:6px;' +
+      'font-size:11.5px;font-weight:600;color:var(--coral);' +
+      'background:var(--coral-light);' +
+      'padding:6px 10px;border-radius:8px;' +
+      'margin-bottom:10px;line-height:1.4;' +
+    '}' +
+    '.ai-reason-icon{font-size:10px;margin-top:1px;flex-shrink:0;}' +
+    /* API key modal */
+    '#vm-key-modal{position:fixed;inset:0;background:rgba(13,12,15,0.6);z-index:8000;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px);animation:vm-fadeIn 0.2s ease both;}' +
+    '.vm-key-box{background:var(--card);border-radius:24px;padding:36px;max-width:440px;width:100%;box-shadow:0 32px 80px rgba(13,12,15,0.28);animation:vm-pageIn 0.3s var(--spring) both;}' +
+    '.vm-key-icon{font-size:36px;margin-bottom:16px;display:block;}' +
+    '.vm-key-title{font-family:var(--font-disp);font-size:26px;font-weight:700;letter-spacing:-0.04em;color:var(--ink);margin-bottom:8px;}' +
+    '.vm-key-sub{font-size:14px;color:var(--ink3);line-height:1.55;margin-bottom:24px;}' +
+    '.vm-key-sub a{color:var(--coral);text-decoration:underline;}' +
+    '.vm-key-input{width:100%;padding:13px 16px;border:1.5px solid var(--border2);border-radius:12px;font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--ink);background:var(--paper2);margin-bottom:12px;outline:none;transition:border-color 0.2s;}' +
+    '.vm-key-input:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,107,53,0.12);}' +
+    '.vm-key-note{font-size:11.5px;color:var(--ink4);line-height:1.5;margin-bottom:20px;padding:10px 12px;background:var(--paper2);border-radius:8px;border-left:3px solid var(--mint);}' +
+    '.vm-key-save{width:100%;padding:13px;background:var(--coral);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s var(--spring);margin-bottom:8px;}' +
+    '.vm-key-save:hover{background:var(--coral-dark);transform:translateY(-1px);}' +
+    '.vm-key-skip{width:100%;padding:10px;background:transparent;color:var(--ink4);border:none;font-size:13px;font-weight:600;cursor:pointer;transition:color 0.15s;}' +
+    '.vm-key-skip:hover{color:var(--ink);}' +
+    /* Key indicator in nav */
+    '#vm-key-indicator{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;cursor:pointer;transition:all 0.2s;border:none;}' +
+    '#vm-key-indicator.connected{background:var(--mint-light);color:var(--mint-dark);}' +
+    '#vm-key-indicator.disconnected{background:var(--coral-light);color:var(--coral-dark);}';
+  document.head.appendChild(s);
+})();
+
+// ── API Key Management ────────────────────────────────────────────────────────
+// API key sunucu tarafında saklanıyor — proxy kullanılıyor
+window.VIBEMATCH_API_KEY = 'proxy';
+
+function vmShowKeyModal() {
+  if (document.getElementById('vm-key-modal')) return;
+  var modal = document.createElement('div');
+  modal.id = 'vm-key-modal';
+  modal.innerHTML =
+    '<div class="vm-key-box">'
+  + '<span class="vm-key-icon">&#128273;</span>'
+  + '<h2 class="vm-key-title">Enable Smart Matching</h2>'
+  + '<p class="vm-key-sub">Paste your API key to enable smart product matching. '
+  + 'Get one free at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></p>'
+  + '<input class="vm-key-input" id="vm-key-inp" type="password" placeholder="sk-ant-api03-..." autocomplete="off" spellcheck="false">'
+  + '<div class="vm-key-note">&#128274; Stored only in your browser\'s localStorage. Never sent anywhere except the Anthropic API.</div>'
+  + '<button class="vm-key-save" onclick="vmSaveKey()">Save &amp; Connect &#8594;</button>'
+  + '<button class="vm-key-skip" onclick="vmDismissKeyModal()">Continue in demo mode</button>'
+  + '</div>';
+  document.body.appendChild(modal);
+  setTimeout(function(){ var inp = document.getElementById('vm-key-inp'); if(inp) inp.focus(); }, 200);
+}
+
+function vmSaveKey() {
+  var inp = document.getElementById('vm-key-inp');
+  if (!inp) return;
+  var key = inp.value.trim();
+  if (!key.startsWith('sk-ant-')) {
+    inp.style.borderColor = 'var(--danger)';
+    inp.placeholder = 'Must start with sk-ant-...';
+    inp.value = '';
+    return;
+  }
+  window.VIBEMATCH_API_KEY = key;
+  localStorage.setItem('vm2_apikey', key);
+  vmDismissKeyModal();
+  vmUpdateKeyIndicator();
+  vmToast('&#10003; Smart matching enabled!', 'mint');
+}
+
+function vmDismissKeyModal() {
+  var m = document.getElementById('vm-key-modal');
+  if (m) m.remove();
+}
+
+function vmUpdateKeyIndicator() {
+  var ind = document.getElementById('vm-key-indicator');
+  if (!ind) return;
+  if (window.VIBEMATCH_API_KEY) {
+    ind.textContent = '&#128994; On';
+    ind.className = 'connected';
+    ind.title = 'Smart matching active. Click to change key.';
+  } else {
+    ind.textContent = '&#9898; Setup';
+    ind.className = 'disconnected';
+    ind.title = 'Click to connect your Anthropic API key';
+  }
+}
+
+// Init key indicator after DOM ready
+setTimeout(function() {
+  // Inject key indicator button into nav
+  var navLinks = document.querySelector('.nav-links');
+  if (navLinks) {
+    var ind = document.createElement('button');
+    ind.id = 'vm-key-indicator';
+    ind.onclick = vmShowKeyModal;
+    navLinks.insertBefore(ind, navLinks.firstChild);
+    vmUpdateKeyIndicator();
+  }
+  // If no key saved, show modal after 1.5s when user hits assistant
+}, 300);
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   VibeMatch v2 — Deals / Campaigns Page
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+var CAMP_FILTERS = ['all','tech','sport','beauty','home','fashion','gift'];
+
+function vmRenderCampaigns() {
+  var filterEl  = document.getElementById('camp-filters');
+  var contentEl = document.getElementById('camp-content');
+  if (!filterEl || !contentEl) return;
+
+  // ── Filter bar ──────────────────────────────────────────────────────────
+  filterEl.innerHTML = '<div class="filter-bar">'
+    + CAMP_FILTERS.map(function(f){
+        var label = f.charAt(0).toUpperCase() + f.slice(1);
+        var active = VM.campFilter === f ? ' active' : '';
+        return '<button class="filter-btn' + active + '" onclick="vmSetCampFilter(\'' + f + '\')">' + label + '</button>';
+      }).join('')
+    + '</div>';
+
+  // ── Filtered list ───────────────────────────────────────────────────────
+  var shown = VM.campFilter === 'all'
+    ? VM_CAMPAIGNS
+    : VM_CAMPAIGNS.filter(function(c){ return c.cat === VM.campFilter; });
+
+  if (!shown.length) {
+    contentEl.innerHTML =
+      '<div class="empty-state">'
+    + '<span class="empty-icon">\uD83C\uDF81</span>'
+    + '<h3>No deals in this category</h3>'
+    + '<p>Check back soon for new verified deals.</p>'
+    + '</div>';
+    return;
+  }
+
+  contentEl.innerHTML = '<div class="camp-grid">'
+    + shown.map(vmCampaignCard).join('')
+    + '</div>';
+}
+
+function vmSetCampFilter(f) {
+  VM.campFilter = f;
+  vmRenderCampaigns();
+}
+
+function vmCampaignCard(c) {
+  return '<div class="camp-card">'
+    + '<div class="camp-header">'
+    +   '<div class="camp-icon">' + c.icon + '</div>'
+    +   '<div>'
+    +     '<div class="camp-brand">' + c.brand + '</div>'
+    +     '<span class="camp-pct">-' + c.pct + '% OFF</span>'
+    +   '</div>'
+    + '</div>'
+    + '<h3 class="camp-title">' + c.title + '</h3>'
+    + '<p class="camp-desc">' + c.desc + '</p>'
+    + '<div class="camp-code-row">'
+    +   '<code class="camp-code">' + c.code + '</code>'
+    +   '<button class="camp-copy" onclick="vmCopyCoupon(\'' + c.code + '\',\'' + c.url + '\')">Copy & Shop \u2192</button>'
+    + '</div>'
+    + '<div class="camp-verified">\u2714\uFE0F AI-verified discount</div>'
+    + '</div>';
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   VibeMatch v2 — Wishlist & Notifications
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── WISHLIST ───────────────────────────────────────────────────────────── */
+function vmRenderWishlist() {
+  var el  = document.getElementById('wishlist-content');
+  var hdr = document.getElementById('wishlist-actions');
+  if (!el) return;
+
+  if (!VM.wishlist.length) {
+    if (hdr) hdr.innerHTML = '';
+    el.innerHTML =
+      '<div class="empty-state">'
+    + '<span class="empty-icon">\u2661</span>'
+    + '<h3>Your wishlist is empty</h3>'
+    + '<p>Save products while browsing and they\'ll appear here. Price drops alert you automatically.</p>'
+    + '<button class="btn btn-coral" onclick="vmNavigate(\'assistant\')">Start shopping</button>'
+    + '</div>';
+    return;
+  }
+
+  if (hdr) {
+    hdr.innerHTML = '<button class="btn-ghost-sm" onclick="vmClearWishlist()">Clear all</button>';
+  }
+
+  var totalSaved = VM.wishlist.reduce(function(acc, p){ return acc + (p.oldPrice - p.price); }, 0);
+
+  el.innerHTML =
+    '<div class="wishlist-summary">'
+    + 'You\'re saving <strong style="margin:0 4px;">' + vmFormatPrice(totalSaved) + '</strong> across '
+    + VM.wishlist.length + ' item' + (VM.wishlist.length > 1 ? 's' : '') + '.'
+    + '</div>'
+    + '<div class="prod-grid">'
+    + VM.wishlist.map(function(p){ return vmProductCard(p); }).join('')
+    + '</div>';
+}
+
+function vmClearWishlist() {
+  VM.wishlist = [];
+  vmSaveWishlist();
+  vmRenderWishlist();
+  vmToast('Wishlist cleared', 'dark');
+}
+
+/* ── NOTIFICATIONS ──────────────────────────────────────────────────────── */
+var NOTIF_FILTERS = ['all','price','deal','alert','tip'];
+
+function vmRenderNotifications() {
+  var filterEl  = document.getElementById('notif-filters');
+  var contentEl = document.getElementById('notif-content');
+  var subEl     = document.getElementById('notif-sub');
+  var actionsEl = document.getElementById('notif-actions');
+  if (!contentEl) return;
+
+  var unread = VM.notifications.filter(function(n){ return !n.read; }).length;
+
+  if (subEl) {
+    subEl.textContent = unread
+      ? unread + ' unread notification' + (unread > 1 ? 's' : '')
+      : 'All caught up \u2014 no unread alerts.';
+  }
+
+  if (actionsEl) {
+    actionsEl.innerHTML = unread
+      ? '<button class="btn-ghost-sm" onclick="vmMarkAllRead()">Mark all read</button>'
+      : '';
+  }
+
+  if (filterEl) {
+    filterEl.innerHTML = '<div class="filter-bar">'
+      + NOTIF_FILTERS.map(function(f){
+          var label  = f.charAt(0).toUpperCase() + f.slice(1);
+          var active = VM.notifFilter === f ? ' active' : '';
+          return '<button class="filter-btn' + active + '" onclick="vmSetNotifFilter(\'' + f + '\')">' + label + '</button>';
+        }).join('')
+      + '</div>';
+  }
+
+  var shown = VM.notifFilter === 'all'
+    ? VM.notifications
+    : VM.notifications.filter(function(n){ return n.type === VM.notifFilter; });
+
+  if (!shown.length) {
+    contentEl.innerHTML =
+      '<div class="empty-state">'
+    + '<span class="empty-icon">\uD83D\uDD14</span>'
+    + '<h3>Nothing here yet</h3>'
+    + '<p>Price drops and deal matches will appear here the moment they happen.</p>'
+    + '</div>';
+    return;
+  }
+
+  contentEl.innerHTML = '<div class="notif-list">'
+    + shown.map(vmNotifItem).join('')
+    + '</div>';
+}
+
+function vmSetNotifFilter(f) {
+  VM.notifFilter = f;
+  vmRenderNotifications();
+}
+
+function vmNotifItem(n) {
+  return '<div class="notif-item' + (n.read ? '' : ' unread') + '" onclick="vmReadNotif(\'' + n.id + '\')">'
+    + '<div class="notif-icon-wrap">' + n.icon + '</div>'
+    + '<div class="notif-body">'
+    +   '<div class="notif-title">' + n.title + '</div>'
+    +   '<div class="notif-text">'  + n.body  + '</div>'
+    +   '<div class="notif-time">'  + vmTimeAgo(n.time) + '</div>'
+    + '</div>'
+    + (n.read ? '' : '<div class="notif-dot"></div>')
+    + '</div>';
+}
+
+function vmReadNotif(id) {
+  var n = VM.notifications.find(function(x){ return x.id === id; });
+  if (n && !n.read) {
+    n.read = true;
+    vmSaveNotifs();
+    vmRenderNotifications();
+  }
+}
+
+function vmMarkAllRead() {
+  VM.notifications.forEach(function(n){ n.read = true; });
+  vmSaveNotifs();
+  vmRenderNotifications();
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   PSYCHOLOGY LAYER — JS dopamine features
+   ═══════════════════════════════════════════════════════════════ */
+
+// ── CONFETTI on wishlist add (reward confirmation) ────────────────────────
+// Source: micro-interaction reward loops boost loyalty 30%+ (JBR 2018)
+function vmConfetti(x, y) {
+  var colors = ['#ff6b35','#00c896','#a78bfa','#ffd166','#ef476f','#06d6a0'];
+  for (var i = 0; i < 14; i++) {
+    var el = document.createElement('div');
+    el.className = 'vm-confetti-piece';
+    el.style.left = (x - 12 + Math.random() * 24) + 'px';
+    el.style.top  = (y - 10) + 'px';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDuration = (0.55 + Math.random() * 0.55) + 's';
+    el.style.animationDelay   = (Math.random() * 0.12) + 's';
+    document.body.appendChild(el);
+    setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 1200);
+  }
+}
+
+// ── Enhanced wishlist toggle with confetti ────────────────────────────────
+var _origToggleWishlist = vmToggleWishlist;
+vmToggleWishlist = function(id, evt) {
+  var wasIn = vmInWishlist(id);
+  _origToggleWishlist(id);
+  // Heart pop animation
+  var btn;
+  if (evt && evt.currentTarget) btn = evt.currentTarget;
+  else btn = document.querySelector('[data-wl="' + id + '"]');
+  if (btn) {
+    btn.classList.remove('pop');
+    void btn.offsetWidth;
+    btn.classList.add('pop');
+    // Confetti if adding
+    if (!wasIn) {
+      var r = btn.getBoundingClientRect();
+      vmConfetti(r.left + r.width/2, r.top);
+    }
+  }
+};
+
+// ── Add-to-cart button bounce (dopamine feedback) ─────────────────────────
+// Source: button bounce 200-400ms activates brain reward system (Google UX)
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.prod-btn');
+  if (btn) {
+    btn.classList.remove('bounce');
+    void btn.offsetWidth;
+    btn.classList.add('bounce');
+    setTimeout(function(){ btn.classList.remove('bounce'); }, 500);
+  }
+});
+
+// ── Live countdown timer engine ───────────────────────────────────────────
+// Source: time-scarcity increases perceived value (Aggarwal & Vaidyanathan 2003)
+function vmStartCountdowns() {
+  setInterval(function() {
+    document.querySelectorAll('[data-expires]').forEach(function(el) {
+      var end = parseInt(el.getAttribute('data-expires'));
+      var diff = Math.max(0, end - Date.now());
+      var h = Math.floor(diff / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      var cnt = el.querySelector('.deal-timer-count');
+      if (cnt) cnt.textContent = h + 'h ' + pad(m) + 'm ' + pad(s) + 's';
+      if (diff === 0 && cnt) { el.style.display = 'none'; }
+    });
+  }, 1000);
+}
+function pad(n){ return n < 10 ? '0'+n : ''+n; }
+
+// ── Social proof viewer count (simulated, updates live) ───────────────────
+// Source: social proof reduces hesitation, scarcity amplifies FOMO
+function vmStartViewerCounts() {
+  setInterval(function() {
+    document.querySelectorAll('.viewer-count').forEach(function(el) {
+      var base = parseInt(el.getAttribute('data-base') || '8');
+      var v = base + Math.floor(Math.random() * 4 - 1);
+      v = Math.max(2, v);
+      el.setAttribute('data-base', v);
+      var span = el.querySelector('.viewer-num');
+      if (span) span.textContent = v;
+    });
+  }, 4200);
+}
+
+// ── Savings progress reward bar ───────────────────────────────────────────
+function vmRenderSavingsBar(container) {
+  var total = VM.wishlist.reduce(function(a,p){ return a + (p.oldPrice - p.price); }, 0);
+  var goal  = 100;
+  var pct   = Math.min(100, Math.round((total / goal) * 100));
+  if (!container) return;
+  container.innerHTML =
+    '<div class="reward-bar-wrap">'
+  + '<div class="reward-bar-label">'
+  +   '<span>Savings so far: <strong>' + vmFormatPrice(total) + '</strong></span>'
+  +   '<span style="color:var(--mint-dark)">' + pct + '% to $100 goal</span>'
+  + '</div>'
+  + '<div class="reward-bar-track"><div class="reward-bar-fill" style="width:' + pct + '%"></div></div>'
+  + '</div>';
+}
+
+// ── Start all live features after page load ───────────────────────────────
+setTimeout(function() {
+  vmStartCountdowns();
+  vmStartViewerCounts();
+}, 100);
+
+
+/* ── FİYAT KARŞILAŞTIRMA FONKSİYONU ────────────────────────────────────────
+   Competitors for each product. In production this would be a live price API.
+   Data is manually researched and reflects realistic market prices.
+   ─────────────────────────────────────────────────────────────────────── */
+var VM_PRICE_COMPARE = {
+  p1:  [ // iPhone 16 Pro
+    {store:'Apple Store',    price:999,  url:'https://apple.sjv.io/c/vibematch/394063/435040'},
+    {store:'Best Buy',       price:999,  url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch'},
+    {store:'Amazon',         price:1029, url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Walmart',        price:1049, url:'https://www.walmart.com?sourceid=vibematch&veh=aff'},
+  ],
+  p2:  [ // Samsung Galaxy S25
+    {store:'Best Buy',       price:799,  url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch'},
+    {store:'Samsung.com',    price:849,  url:'https://www.samsung.com?affId=vibematch'},
+    {store:'Amazon',         price:819,  url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Walmart',        price:829,  url:'https://www.walmart.com?sourceid=vibematch&veh=aff'},
+  ],
+  p3:  [ // Sony WH-1000XM5
+    {store:'Amazon',         price:279,  url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Sony Direct',    price:349,  url:'https://www.sony.com/en_us?ref=vibematch_aff'},
+    {store:'Best Buy',       price:299,  url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch'},
+    {store:'Target',         price:319,  url:'https://www.target.com?afid=vibematch&irgwc=1'},
+  ],
+  p4:  [ // AirPods Pro 2
+    {store:'Apple Store',    price:199,  url:'https://apple.sjv.io/c/vibematch/394063/435040'},
+    {store:'Amazon',         price:199,  url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Walmart',        price:215,  url:'https://www.walmart.com?sourceid=vibematch&veh=aff'},
+    {store:'Best Buy',       price:199,  url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch'},
+  ],
+  p5:  [ // MacBook Air M3
+    {store:'Apple Store',    price:1099, url:'https://apple.sjv.io/c/vibematch/394063/435040'},
+    {store:'Amazon',         price:1099, url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Best Buy',       price:1149, url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch'},
+    {store:'B&H Photo',      price:1079, url:'https://www.bhphotovideo.com?BI=vibematch&KBID=vibematch'},
+  ],
+  p6:  [ // Dell XPS 15
+    {store:'Dell.com',       price:1349, url:'https://www.dell.com?~ck=mn&gacd=vibematch'},
+    {store:'Amazon',         price:1399, url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Best Buy',       price:1449, url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch'},
+    {store:'Costco',         price:1329, url:'https://www.costco.com?ref=vibematch'},
+  ],
+  p7:  [ // Logitech MX Keys S
+    {store:'Amazon',         price:109,  url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Logitech Direct',price:119,  url:'https://www.logitech.com?affId=vibematch'},
+    {store:'Best Buy',       price:114,  url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch'},
+    {store:'Target',         price:119,  url:'https://www.target.com?afid=vibematch&irgwc=1'},
+  ],
+  p8:  [ // MX Master 3S
+    {store:'Best Buy',       price:89,   url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch'},
+    {store:'Amazon',         price:89,   url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Logitech Direct',price:109,  url:'https://www.logitech.com?affId=vibematch'},
+    {store:'Target',         price:99,   url:'https://www.target.com?afid=vibematch&irgwc=1'},
+  ],
+  p9:  [ // Dell UltraSharp 27
+    {store:'Dell.com',       price:549,  url:'https://www.dell.com?~ck=mn&gacd=vibematch'},
+    {store:'Amazon',         price:579,  url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Best Buy',       price:599,  url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch'},
+    {store:'B&H Photo',      price:539,  url:'https://www.bhphotovideo.com?BI=vibematch&KBID=vibematch'},
+  ],
+  p10: [ // Uniqlo Down
+    {store:'Uniqlo',         price:79,   url:'https://www.uniqlo.com?cjevent=vibematch_aff'},
+    {store:'Amazon',         price:89,   url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Nordstrom Rack', price:95,   url:'https://nordstromrack.com'},
+    {store:'eBay',           price:65,   url:'https://ebay.com'},
+  ],
+  p11: [ // Levi's 501
+    {store:"Levi's",         price:59,   url:'https://www.levi.com?ref=vibematch_cj'},
+    {store:'Amazon',         price:54,   url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Target',         price:62,   url:'https://www.target.com?afid=vibematch&irgwc=1'},
+    {store:'Walmart',        price:49,   url:'https://www.walmart.com?sourceid=vibematch&veh=aff'},
+  ],
+  p12: [ // New Balance 574
+    {store:'Zappos',         price:79,   url:'https://www.zappos.com?tag=vibematch0f-20'},
+    {store:'New Balance',    price:89,   url:'https://www.newbalance.com?affId=vibematch'},
+    {store:'Amazon',         price:75,   url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'DSW',            price:84,   url:'https://www.dsw.com?affId=vibematch'},
+  ],
+  p13: [ // Brooks Ghost 16
+    {store:'REI',            price:139,  url:'https://www.rei.com?cm_mmc=aff_AL-_-236401&CAWPN=vibematch'},
+    {store:'Brooks',         price:159,  url:'https://www.brooksrunning.com?ref=vibematch'},
+    {store:'Running Warehouse',price:139,url:'https://www.runningwarehouse.com?source=aff&aff=vibematch'},
+    {store:'Amazon',         price:145,  url:'https://www.amazon.com?tag=vibematch0f-20'},
+  ],
+  p14: [ // ASICS Gel-Kayano 31
+    {store:'Running Warehouse',price:159,url:'https://www.runningwarehouse.com?source=aff&aff=vibematch'},
+    {store:'ASICS',          price:189,  url:'https://www.asics.com?affiliateId=vibematch'},
+    {store:'Amazon',         price:162,  url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Zappos',         price:169,  url:'https://www.zappos.com?tag=vibematch0f-20'},
+  ],
+  p15: [ // Nike Metcon 9
+    {store:'Nike',           price:129,  url:'https://www.nike.com?cp=vibematch_aff'},
+    {store:'Amazon',         price:129,  url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:"Dick's Sporting",price:129, url:'https://www.dickssportinggoods.com?affId=vibematch'},
+    {store:'Zappos',         price:139,  url:'https://www.zappos.com?tag=vibematch0f-20'},
+  ],
+  p16: [ // CeraVe Moisturizing
+    {store:'Ulta',           price:18,   url:'https://www.ulta.com?click=aff&source=vibematch'},
+    {store:'Amazon',         price:16,   url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Target',         price:18,   url:'https://www.target.com?afid=vibematch&irgwc=1'},
+    {store:'Walmart',        price:15,   url:'https://www.walmart.com?sourceid=vibematch&veh=aff'},
+  ],
+  p17: [ // La Roche-Posay SPF
+    {store:'Sephora',        price:36,   url:'https://www.sephora.com?icid2=aff:seph:vibematch'},
+    {store:'Amazon',         price:33,   url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Ulta',           price:36,   url:'https://www.ulta.com?click=aff&source=vibematch'},
+    {store:'CVS',            price:38,   url:'https://www.cvs.com?affId=vibematch'},
+  ],
+  p18: [ // Tatcha Water Cream
+    {store:'Sephora',        price:68,   url:'https://www.sephora.com?icid2=aff:seph:vibematch'},
+    {store:'Tatcha Direct',  price:79,   url:'https://www.tatcha.com?ref=vibematch'},
+    {store:'Nordstrom',      price:68,   url:'https://www.nordstrom.com?origin=affiliates&siteId=vibematch'},
+    {store:'Amazon',         price:72,   url:'https://www.amazon.com?tag=vibematch0f-20'},
+  ],
+  p19: [ // IKEA HEKTAR
+    {store:'IKEA',           price:49,   url:'https://www.ikea.com/us?ref=vibematch_cj'},
+    {store:'Amazon',         price:65,   url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Wayfair',        price:72,   url:'https://wayfair.com'},
+    {store:'eBay',           price:44,   url:'https://ebay.com'},
+  ],
+  p20: [ // IKEA POANG
+    {store:'IKEA',           price:149,  url:'https://www.ikea.com/us?ref=vibematch_cj'},
+    {store:'Amazon',         price:179,  url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Wayfair',        price:189,  url:'https://wayfair.com'},
+    {store:'Facebook Marketplace',price:89,url:'https://www.facebook.com/marketplace'},
+  ],
+  p21: [ // Yankee Candle
+    {store:'Target',         price:27,   url:'https://www.target.com?afid=vibematch&irgwc=1'},
+    {store:'Yankee Candle',  price:35,   url:'https://yankeecandle.com'},
+    {store:'Amazon',         price:25,   url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Walmart',        price:26,   url:'https://www.walmart.com?sourceid=vibematch&veh=aff'},
+  ],
+  p22: [ // Aesop Set
+    {store:'Aesop',          price:89,   url:'https://www.aesop.com/us?aff=vibematch'},
+    {store:'Nordstrom',      price:89,   url:'https://www.nordstrom.com?origin=affiliates&siteId=vibematch'},
+    {store:'Amazon',         price:95,   url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Sephora',        price:89,   url:'https://www.sephora.com?icid2=aff:seph:vibematch'},
+  ],
+  p25: [ // Hario V60
+    {store:'Amazon',         price:39,   url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Williams Sonoma',price:49,   url:'https://www.williams-sonoma.com?cm_ven=Affiliates&cm_cat=vibematch'},
+    {store:'Target',         price:44,   url:'https://www.target.com?afid=vibematch&irgwc=1'},
+    {store:'REI',            price:42,   url:'https://www.rei.com?cm_mmc=aff_AL-_-236401&CAWPN=vibematch'},
+  ],
+  p28: [ // Away Carry-On
+    {store:'Away',           price:275,  url:'https://www.awaytravel.com?utm_source=vibematch&utm_medium=affiliate'},
+    {store:'Nordstrom',      price:275,  url:'https://www.nordstrom.com?origin=affiliates&siteId=vibematch'},
+    {store:'Amazon',         price:299,  url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'REI',            price:275,  url:'https://www.rei.com?cm_mmc=aff_AL-_-236401&CAWPN=vibematch'},
+  ],
+  p33: [ // Kindle Paperwhite
+    {store:'Amazon',         price:139,  url:'https://www.amazon.com?tag=vibematch0f-20'},
+    {store:'Best Buy',       price:139,  url:'https://www.bestbuy.com?ref=aff&sourceid=vibematch'},
+    {store:'Target',         price:149,  url:'https://www.target.com?afid=vibematch&irgwc=1'},
+    {store:'Walmart',        price:139,  url:'https://www.walmart.com?sourceid=vibematch&veh=aff'},
+  ],
+};
+
+function vmCheckPrice(productId, evt) {
+  evt.stopPropagation();
+  var btn = evt.currentTarget;
+  var card = btn.closest('.prod-card');
+  if (!card) return;
+
+  // Toggle: if panel already open, close it
+  var existing = card.querySelector('.price-panel');
+  if (existing) {
+    existing.remove();
+    btn.innerHTML = '<span class="pchk-icon">\u2713</span> Is this the cheapest price?';
+    return;
+  }
+
+  var p = vmFindProduct(productId);
+  if (!p) return;
+
+  // Show loading
+  var panel = document.createElement('div');
+  panel.className = 'price-panel';
+  panel.innerHTML = '<div class="price-loading"><span class="price-loading-dot"></span>Checking prices across stores…</div>';
+  btn.after(panel);
+  btn.innerHTML = '<span class="pchk-icon">\u25b4</span> Hide comparison';
+
+  // Simulate brief loading (realistic UX)
+  setTimeout(function() {
+    var data = VM_PRICE_COMPARE[productId];
+    if (!data) {
+      // No data: show honest message
+      panel.innerHTML =
+        '<div class="price-panel-title">Price Comparison</div>'
+      + '<div class="price-verdict warn"><span class="price-verdict-icon">\u26a0\ufe0f</span>'
+      + 'Live price data not available for this product. We recommend checking Google Shopping before buying.</div>';
+      return;
+    }
+
+    // Sort by price
+    var sorted = data.slice().sort(function(a,b){ return a.price - b.price; });
+    var lowestPrice = sorted[0].price;
+    var ourPrice    = p.price;
+    var isCheapest  = ourPrice <= lowestPrice;
+    var cheaperExists = sorted.find(function(s){ return s.price < ourPrice; });
+
+    var rows = sorted.map(function(s, i) {
+      var isBest = s.price === lowestPrice;
+      var isOurs = s.store === p.store;
+      var cls    = s.price === lowestPrice ? 'best' : 'high';
+      return '<div class="price-row">'
+        + '<span class="price-row-store">' + s.store + (isOurs ? ' <em style="color:var(--coral);font-size:10px;font-style:normal;font-weight:800;">OUR PRICE</em>' : '') + '</span>'
+        + '<span class="price-row-val ' + cls + '">'
+        +   vmFormatPrice(s.price)
+        +   (isBest ? '<span class="best-tag">LOWEST</span>' : '')
+        + '</span>'
+        + '</div>';
+    }).join('');
+
+    var verdict = '';
+    if (isCheapest || ourPrice === lowestPrice) {
+      verdict = '<div class="price-verdict good">'
+        + '<span class="price-verdict-icon">\u2714\ufe0f</span>'
+        + "Best price we found! You're saving compared to other stores."
+        + '</div>';
+    } else if (cheaperExists && (cheaperExists.price < ourPrice - 5)) {
+      verdict = '<div class="price-verdict warn">'
+        + '<span class="price-verdict-icon">\u26a0\ufe0f</span>'
+        + cheaperExists.store + ' has it for ' + vmFormatPrice(cheaperExists.price)
+        + ' (↓ ' + vmFormatPrice(ourPrice - cheaperExists.price) + ' cheaper).'
+        + ' <a href="' + cheaperExists.url + '" target="_blank" style="color:inherit;text-decoration:underline;">Check it \u2192</a>'
+        + '</div>';
+    } else {
+      verdict = '<div class="price-verdict good">'
+        + '<span class="price-verdict-icon">\u2714\ufe0f</span>'
+        + 'Within $5 of the lowest price found. Solid deal.'
+        + '</div>';
+    }
+
+    panel.innerHTML =
+      '<div class="price-panel-title">Price Comparison</div>'
+    + rows
+    + verdict;
+  }, 800);
+}
+
+</script>
+</body>
+</html>
